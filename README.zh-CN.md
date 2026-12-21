@@ -1,0 +1,87 @@
+# Awesome Pi Roam Plugins [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+[English](./README.md) | 中文
+
+社区维护的 **Pi Roam** 插件精选列表。Pi Roam 是 Earendil 的实验性 agentic 平台（位于 [earendil-works/pi](https://github.com/earendil-works/pi) 的 `apps/roam`）：每个人在自己的机器上跑一个 Pi 服务，每个会话一个 worker，浏览器界面，其余一切皆插件。
+
+> **状态：pre-release。** `@earendil-works/pi-roam` 尚未发布到 npm，绝大多数插件是 2026 年 12 月基于 Pi Roam 1.10.0 或本地 release 写的，插件 API 可能随构建变化。请把所有条目当作实验性内容。
+
+Pi Roam 插件是一个带 `plugin.json` + `plugin.ts` 的仓库或目录（按需再加 `server.ts`、`worker.ts`、`web.tsx` facet），只能从 `@earendil-works/pi-roam/v1*` 导入 API。Pi **coding agent** 的扩展（`pi.extensions` / `ExtensionAPI`）是另一套系统，不能装进 Pi Roam。
+
+```sh
+# 在运行中的 Pi 上安装插件源
+pi-roam plugin install npm:<name>
+pi-roam plugin install git:<url>
+pi-roam plugin install <folder>
+```
+
+## 目录
+
+- [官方资源](#官方资源)
+- [社区插件](#社区插件)
+  - [权限与审批](#权限与审批)
+  - [开发者工具与集成](#开发者工具与集成)
+  - [网络与托管](#网络与托管)
+  - [本地化](#本地化)
+  - [趣味与实验](#趣味与实验)
+- [插件合集](#插件合集)
+- [不是 Pi Roam 插件](#不是-pi-roam-插件)
+- [参与贡献](#参与贡献)
+
+## 官方资源
+
+- [Pi Roam 源码](https://github.com/earendil-works/pi/tree/main/apps/roam) — 服务端、`pi-roam` 命令和插件 API。
+- [写一个插件](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/writing-plugins.md) — 从 `pi-roam plugin new` 到发布 npm。
+- [插件配方](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/recipes.md) — 最小插件、带视图的 kind、角色与 tick。
+- [内置插件](https://github.com/earendil-works/pi/tree/main/apps/roam/plugins) — 约 45 个第一方插件（`coding`、`files`、`terminals`、`mcp`、`subagents`、`radius`…），也是最好的参考代码。
+- [`examples/hello`](https://github.com/earendil-works/pi/tree/main/apps/roam/examples/hello) — `pi-roam plugin new` 生成的脚手架。
+- [Pi Roam 概览](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/pi-roam.md) — Pi、place 与 thing、角色、会话、App、插件。
+
+## 社区插件
+
+### 权限与审批
+
+| 插件 | 作者 | 作用 |
+| --- | --- | --- |
+| [pi-roam-approvals](https://github.com/badlogic/pi-roam-approvals) | [badlogic](https://github.com/badlogic)（Pi 作者） | Bash 规则（`allow`、`ask`、`deny`、`otherwise`）与审批：命中 `ask` 的命令会挂起，等人在会话卡片或 Inbox 里回答，跨服务端重启仍有效。README 自称是模式示例而非产品。无 npm 发布，需按本地 release 构建。 |
+
+### 开发者工具与集成
+
+| 插件 | 作者 | 作用 |
+| --- | --- | --- |
+| [atlas.github](https://github.com/PepijnSenders/pi-roam-plugins) | [PepijnSenders](https://github.com/PepijnSenders) | 给 coding 会话加 "Pull request" 面板和 chip：当前 PR、checks、reviews、未解决的 review thread；人和 agent 可以 watch 一个 PR，状态变化时收到会话消息。通过会话机器上的 `gh` 读取，不存 token。安装：`pi-roam plugin install git:github.com/PepijnSenders/pi-roam-plugins@v0.3.0 --yes` |
+
+### 网络与托管
+
+| 插件 | 作者 | 作用 |
+| --- | --- | --- |
+| [pi-public-address](https://github.com/badlogic/pi-public-address) | [badlogic](https://github.com/badlogic)（Pi 作者） | 让位于反向代理或隧道后的 Pi 接受公网 `Host` 名（Pi 的 HTTP 服务默认拒绝未知 Host）。在 Pi 上创建一个 "Public address" thing，在 Settings 里维护允许的域名。从本地目录安装：`pi-roam plugin install /path/to/pi-public-address` |
+
+### 本地化
+
+| 插件 | 作者 | 作用 |
+| --- | --- | --- |
+| [pi-roam-zh-plugin](https://github.com/Howryann/pi-roam-zh-plugin) | [Howryann](https://github.com/Howryann) | 全部内置插件的简体中文（`zh-Hans`）界面翻译（约 3,300 个 key + 43 个 manifest）。安装：`pi-roam plugin install npm:pi-roam-zh-plugin` |
+
+### 趣味与实验
+
+| 插件 | 作者 | 作用 |
+| --- | --- | --- |
+| [pi-gamelab](https://github.com/badlogic/pi-gamelab) | [badlogic](https://github.com/badlogic)（Pi 作者） | "Leo's game lab"：一个 workspace kind，带机器人脸和语音循环，用来生成并打开自包含的 HTML5 游戏，附带儿童安全提示词 starter 和语音服务 thing。仅源码，无公开发布。 |
+| [pi-roam-odin](https://github.com/ClickPM/pi-roam-odin) | [ClickPM](https://github.com/ClickPM) | 零分叉实验性原生 UI：在官方 macOS SwiftUI 和 Windows WinUI 3 外壳里用 Odin + WebGPU 渲染，可瞬时切回经典 WebView。它不是标准插件，而是外壳/UI 替换。 |
+
+## 插件合集
+
+- [PepijnSenders/pi-roam-plugins](https://github.com/PepijnSenders/pi-roam-plugins) — 自托管环境自用并原样分享的插件，目前包含 `atlas.github`。
+
+## 不是 Pi Roam 插件
+
+用了 "pi" 和 "roam" 但面向其它东西的仓库：
+
+- [avnsiva/pi-roam-hooks](https://github.com/avnsiva/pi-roam-hooks)（npm `pi-roam-code`）— 是 **pi-coding-agent** 扩展（`pi.extensions` + `@earendil-works/pi-coding-agent`），不是 Pi Roam 插件。
+- [`@roam-agent/roam`](https://www.npmjs.com/package/@roam-agent/roam) — 给 Pi coding agent CLI 用的 "roam override layer"，与 Pi Roam 无关。
+- [KjetilTeigen/PiRoam](https://github.com/KjetilTeigen/PiRoam) — 在 WLAN Pi 上监控 iPhone Wi-Fi 漫游的项目，无关。
+
+## 参与贡献
+
+按 [CONTRIBUTING.md](./CONTRIBUTING.md) 的标准提 PR 或 issue。收录不代表 Earendil 或本列表的背书；插件会在你的服务端和页面执行代码，安装前请自行审查。

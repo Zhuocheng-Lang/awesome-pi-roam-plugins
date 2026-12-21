@@ -1,0 +1,87 @@
+# Awesome Pi Roam Plugins [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+[English](./README.md) | [中文](./README.zh-CN.md)
+
+A curated list of community plugins for **Pi Roam**, Earendil's experimental agentic platform (`apps/roam` in [earendil-works/pi](https://github.com/earendil-works/pi)). Pi Roam runs one Pi per person: a server on your machine, one worker per session, a browser UI, and plugins for everything else.
+
+> **Status: pre-release.** `@earendil-works/pi-roam` is not on npm yet, most plugins were written in December 2026 against Pi Roam 1.10.0 or a local release, and the plugin API can break between builds. Treat every entry as experimental.
+
+A Pi Roam plugin is a repository or folder with `plugin.json` + `plugin.ts` (plus `server.ts`, `worker.ts`, `web.tsx` facets as needed) that imports only from `@earendil-works/pi-roam/v1*`. Pi **coding agent** extensions (`pi.extensions` / `ExtensionAPI`) are a different system and do not load in Pi Roam.
+
+```sh
+# install a plugin source on the running Pi
+pi-roam plugin install npm:<name>
+pi-roam plugin install git:<url>
+pi-roam plugin install <folder>
+```
+
+## Contents
+
+- [Official Resources](#official-resources)
+- [Community Plugins](#community-plugins)
+  - [Approvals & Safety](#approvals--safety)
+  - [Developer Tools & Integrations](#developer-tools--integrations)
+  - [Networking & Hosting](#networking--hosting)
+  - [Localization](#localization)
+  - [Fun & Experiments](#fun--experiments)
+- [Plugin Collections](#plugin-collections)
+- [Not Pi Roam Plugins](#not-pi-roam-plugins)
+- [Contributing](#contributing)
+
+## Official Resources
+
+- [Pi Roam source](https://github.com/earendil-works/pi/tree/main/apps/roam) — server, `pi-roam` command, and the plugin API.
+- [Writing a plugin](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/writing-plugins.md) — from `pi-roam plugin new` to an npm publish.
+- [Plugin recipes](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/recipes.md) — smallest plugin, a kind with a view, roles and ticks.
+- [Built-in plugins](https://github.com/earendil-works/pi/tree/main/apps/roam/plugins) — ~45 first-party plugins (`coding`, `files`, `terminals`, `mcp`, `subagents`, `radius`, …) and the best reference code.
+- [`examples/hello`](https://github.com/earendil-works/pi/tree/main/apps/roam/examples/hello) — the scaffold `pi-roam plugin new` writes.
+- [Pi Roam overview](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/pi-roam.md) — Pi, places and things, roles, sessions, apps, plugins.
+
+## Community Plugins
+
+### Approvals & Safety
+
+| Plugin | Author | What it does |
+| --- | --- | --- |
+| [pi-roam-approvals](https://github.com/badlogic/pi-roam-approvals) | [badlogic](https://github.com/badlogic) (Pi author) | Bash rules (`allow`, `ask`, `deny`, `otherwise`) and approvals: an `ask` command parks until a person answers on the request card or in the Inbox, across server restarts. README calls it an example of a pattern more than a product. No npm release; built against a local release. |
+
+### Developer Tools & Integrations
+
+| Plugin | Author | What it does |
+| --- | --- | --- |
+| [atlas.github](https://github.com/PepijnSenders/pi-roam-plugins) | [PepijnSenders](https://github.com/PepijnSenders) | A "Pull request" pane and chip in a coding session: current PR, checks, reviews, unresolved threads; agents and people can watch a PR and get messaged on changes. Uses `gh` on the session's machine, stores no token. Install: `pi-roam plugin install git:github.com/PepijnSenders/pi-roam-plugins@v0.3.0 --yes` |
+
+### Networking & Hosting
+
+| Plugin | Author | What it does |
+| --- | --- | --- |
+| [pi-public-address](https://github.com/badlogic/pi-public-address) | [badlogic](https://github.com/badlogic) (Pi author) | Lets a Pi behind a reverse proxy or tunnel accept its public `Host` names (Pi's HTTP server refuses unknown hosts). Seeds a "Public address" thing whose Settings list the allowed names. Install from a local checkout: `pi-roam plugin install /path/to/pi-public-address` |
+
+### Localization
+
+| Plugin | Author | What it does |
+| --- | --- | --- |
+| [pi-roam-zh-plugin](https://github.com/Howryann/pi-roam-zh-plugin) | [Howryann](https://github.com/Howryann) | Simplified Chinese (`zh-Hans`) UI translation for all built-in plugins (~3,300 keys + 43 manifests). Install: `pi-roam plugin install npm:pi-roam-zh-plugin` |
+
+### Fun & Experiments
+
+| Plugin | Author | What it does |
+| --- | --- | --- |
+| [pi-gamelab](https://github.com/badlogic/pi-gamelab) | [badlogic](https://github.com/badlogic) (Pi author) | "Leo's game lab": a workspace kind with a robot face and voice loop that makes and opens self-contained HTML5 games, with a kid-safety instructions starter and a speech service thing. Source only; no public release. |
+| [pi-roam-odin](https://github.com/ClickPM/pi-roam-odin) | [ClickPM](https://github.com/ClickPM) | Experimental zero-fork native UI for Pi Roam: Odin + WebGPU rendering inside the official macOS SwiftUI and Windows WinUI 3 shells, with instant switching to the classic WebView. Not a standard plugin; a shell/UI replacement. |
+
+## Plugin Collections
+
+- [PepijnSenders/pi-roam-plugins](https://github.com/PepijnSenders/pi-roam-plugins) — self-hosted setup's plugins, shared as-is; currently `atlas.github`.
+
+## Not Pi Roam Plugins
+
+Repositories that use "pi" and "roam" but target other things:
+
+- [avnsiva/pi-roam-hooks](https://github.com/avnsiva/pi-roam-hooks) (npm `pi-roam-code`) — a **pi-coding-agent** extension (`pi.extensions` + `@earendil-works/pi-coding-agent`), not a Pi Roam plugin.
+- [`@roam-agent/roam`](https://www.npmjs.com/package/@roam-agent/roam) — a "roam override layer" for the Pi coding agent CLI; unrelated to Pi Roam.
+- [KjetilTeigen/PiRoam](https://github.com/KjetilTeigen/PiRoam) — iPhone Wi-Fi roaming monitor on a WLAN Pi; unrelated.
+
+## Contributing
+
+Open a pull request or issue with a plugin that meets the criteria in [CONTRIBUTING.md](./CONTRIBUTING.md). Inclusion is not endorsement by Earendil or by this list; verify a plugin before installing it on your Pi, since plugins run code on your server and page.
