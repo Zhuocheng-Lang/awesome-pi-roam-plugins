@@ -50,6 +50,7 @@ pi-roam plugin install <folder>
 | Plugin | Author | What it does |
 | --- | --- | --- |
 | [atlas.github](https://github.com/PepijnSenders/pi-roam-plugins) | [PepijnSenders](https://github.com/PepijnSenders) | A "Pull request" pane and chip in a coding session: current PR, checks, reviews, unresolved threads; agents and people can watch a PR and get messaged on changes. Uses `gh` on the session's machine, stores no token. Install: `pi-roam plugin install git:github.com/PepijnSenders/pi-roam-plugins@v0.3.0 --yes` |
+| [pi-roam-threads](https://github.com/dbachelder/pi-roam-threads) | [dbachelder](https://github.com/dbachelder) | A sidebar tab that groups sessions into Inbox, Working, Snoozed, Settled and Archived, with snooze times and each session's pull requests (read through `gh` on the session's machine). Built against Pi Roam 1.11.0. No npm release. Install: `pi-roam plugin install git:github.com/dbachelder/pi-roam-threads@v0.5.0` |
 
 ### Networking & Hosting
 
