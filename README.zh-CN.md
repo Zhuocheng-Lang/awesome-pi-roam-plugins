@@ -51,6 +51,7 @@ pi-roam plugin install <folder>
 | --- | --- | --- |
 | [atlas.github](https://github.com/PepijnSenders/pi-roam-plugins) | [PepijnSenders](https://github.com/PepijnSenders) | 给 coding 会话加 "Pull request" 面板和 chip：当前 PR、checks、reviews、未解决的 review thread；人和 agent 可以 watch 一个 PR，状态变化时收到会话消息。通过会话机器上的 `gh` 读取，不存 token。安装：`pi-roam plugin install git:github.com/PepijnSenders/pi-roam-plugins@v0.3.0 --yes` |
 | [pi-roam-stats](https://github.com/kapdon/pi-roam-stats) | [kapdon](https://github.com/kapdon) | 会话窗格中的本地使用分析面板：按项目分组的时间线、模型/Token/缓存指标、成本归因、上下文增长、工具与 agent 汇总，以及逐轮检查。基于 Pi Roam 1.10.0 构建；暂无 npm 发布。安装：`pi-roam plugin install git:github.com/kapdon/pi-roam-stats@v0.1.0 --yes` |
+| [pi-roam-threads](https://github.com/dbachelder/pi-roam-threads) | [dbachelder](https://github.com/dbachelder) | 侧边栏标签页，把会话分为 Inbox、Working、Snoozed、Settled 和 Archived 几组，支持定时 snooze，并显示每个会话的 pull request（通过会话机器上的 `gh` 读取）。基于 Pi Roam 1.11.0 构建。安装：`pi-roam plugin install npm:@dbachelder/pi-roam-threads` |
 
 ### 网络与托管
 
