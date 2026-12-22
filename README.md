@@ -50,6 +50,7 @@ pi-roam plugin install <folder>
 | Plugin | Author | What it does |
 | --- | --- | --- |
 | [atlas.github](https://github.com/PepijnSenders/pi-roam-plugins) | [PepijnSenders](https://github.com/PepijnSenders) | A "Pull request" pane and chip in a coding session: current PR, checks, reviews, unresolved threads; agents and people can watch a PR and get messaged on changes. Uses `gh` on the session's machine, stores no token. Install: `pi-roam plugin install git:github.com/PepijnSenders/pi-roam-plugins@v0.3.0 --yes` |
+| [pi-roam-stats](https://github.com/kapdon/pi-roam-stats) | [kapdon](https://github.com/kapdon) | A local-first usage dashboard in the session pane: project-grouped timelines, model/token/cache metrics, cost attribution, context growth, tool and agent rollups, and turn-level inspection. Built against Pi Roam 1.10.0; no npm release. Install: `pi-roam plugin install git:github.com/kapdon/pi-roam-stats@v0.1.0 --yes` |
 
 ### Networking & Hosting
 
