@@ -59,6 +59,7 @@ pi-roam plugin install <folder>
 | [pi-roam-stats](https://github.com/kapdon/pi-roam-stats) | [kapdon](https://github.com/kapdon) | 会话窗格中的本地使用分析面板：按项目分组的时间线、模型/Token/缓存指标、成本归因、上下文增长、工具与 agent 汇总，以及逐轮检查。基于 Pi Roam 1.10.0 构建；暂无 npm 发布。安装：`pi-roam plugin install git:github.com/kapdon/pi-roam-stats@v0.1.0 --yes` |
 | [pi-roam-threads](https://github.com/dbachelder/pi-roam-threads) | [dbachelder](https://github.com/dbachelder) | 侧边栏标签页，把会话分为 Inbox、Working、Snoozed、Settled 和 Archived 几组，支持定时 snooze，并显示每个会话的 pull request（通过会话机器上的 `gh` 读取）。基于 Pi Roam 1.11.0 构建。安装：`pi-roam plugin install npm:@dbachelder/pi-roam-threads` |
 | [pi-token-gauge](https://github.com/mikeyobrien/pi-token-gauge) | [mikeyobrien](https://github.com/mikeyobrien) | 在输入框下方实时估算每秒生成的 token 数。回复结束后，用上报的输出 token 数除以浏览器观测到的生成时长；基于 Pi Roam 1.11.0 开发，安装命令为 `pi-roam plugin install git:github.com/mikeyobrien/pi-token-gauge`。 |
+| [sudoish.ask](https://github.com/sudoish/pi-ask) | [sudoish](https://github.com/sudoish) | 让 agent 以会话卡片而非文字提问：单选、多选、是或否，或书面回答，逐题进行，并标出 agent 推荐的选项。agent 会等待回答，服务端重启后也不丢失。已在 Pi Roam 1.10 和 1.11 上测试；暂无 npm 发布。安装：`pi-roam plugin install git:github.com/sudoish/pi-ask` |
 | [sudoish.vim](https://github.com/sudoish/pi-vim) | [sudoish](https://github.com/sudoish) | 为页面提供 Vim 按键：普通、插入和可视模式，可在会话和文件中移动的光标，窗格与会话切换，链接提示，以及可绑定任意 Pi 命令的自定义键位文件（保存即生效）。已在 Pi Roam 1.10 和 1.11 上测试；暂无 npm 发布。安装：`pi-roam plugin install git:github.com/sudoish/pi-vim` |
 
 ### 网络与托管
