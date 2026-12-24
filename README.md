@@ -4,7 +4,7 @@
 
 A curated list of community plugins for **Pi Roam**, Earendil's experimental agentic platform (`apps/roam` in [earendil-works/pi](https://github.com/earendil-works/pi)). Pi Roam runs one Pi per person: a server on your machine, one worker per session, a browser UI, and plugins for everything else.
 
-> **Status: pre-release.** `@earendil-works/pi-roam` is not on npm yet, most plugins were written in December 2026 against Pi Roam 1.10.0 or a local release, and the plugin API can break between builds. Treat every entry as experimental.
+> **Status: pre-release.** `@earendil-works/pi-roam` is published on npm (latest 1.11.0, 2026-12-21), but most plugins were written in December 2026 against Pi Roam 1.10.0 or 1.11.0, and the plugin API can break between builds. Treat every entry as experimental.
 
 A Pi Roam plugin is a repository or folder with `plugin.json` + `plugin.ts` (plus `server.ts`, `worker.ts`, `web.tsx` facets as needed) that imports only from `@earendil-works/pi-roam/v1*`. Pi **coding agent** extensions (`pi.extensions` / `ExtensionAPI`) are a different system and do not load in Pi Roam.
 
@@ -31,6 +31,7 @@ pi-roam plugin install <folder>
 ## Official Resources
 
 - [Pi Roam source](https://github.com/earendil-works/pi/tree/main/apps/roam) — server, `pi-roam` command, and the plugin API.
+- [Pi Roam on npm](https://www.npmjs.com/package/@earendil-works/pi-roam) — the published `@earendil-works/pi-roam` package.
 - [Writing a plugin](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/writing-plugins.md) — from `pi-roam plugin new` to an npm publish.
 - [Plugin recipes](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/recipes.md) — smallest plugin, a kind with a view, roles and ticks.
 - [Built-in plugins](https://github.com/earendil-works/pi/tree/main/apps/roam/plugins) — ~45 first-party plugins (`coding`, `files`, `terminals`, `mcp`, `subagents`, `radius`, …) and the best reference code.
@@ -89,6 +90,7 @@ Repositories that use "pi" and "roam" but target other things:
 
 - [avnsiva/pi-roam-hooks](https://github.com/avnsiva/pi-roam-hooks) (npm `pi-roam-code`) — a **pi-coding-agent** extension (`pi.extensions` + `@earendil-works/pi-coding-agent`), not a Pi Roam plugin.
 - [`@roam-agent/roam`](https://www.npmjs.com/package/@roam-agent/roam) — a "roam override layer" for the Pi coding agent CLI; unrelated to Pi Roam.
+- [`pi-roam`](https://www.npmjs.com/package/pi-roam) — a deprecated **pi-coding-agent** extension from w-winter's dot314 repository (tmux handoff); unrelated to Pi Roam.
 - [KjetilTeigen/PiRoam](https://github.com/KjetilTeigen/PiRoam) — iPhone Wi-Fi roaming monitor on a WLAN Pi; unrelated.
 
 ## Contributing

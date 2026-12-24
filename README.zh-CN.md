@@ -4,7 +4,7 @@
 
 社区维护的 **Pi Roam** 插件精选列表。Pi Roam 是 Earendil 的实验性 agentic 平台（位于 [earendil-works/pi](https://github.com/earendil-works/pi) 的 `apps/roam`）：每个人在自己的机器上跑一个 Pi 服务，每个会话一个 worker，浏览器界面，其余一切皆插件。
 
-> **状态：pre-release。** `@earendil-works/pi-roam` 尚未发布到 npm，绝大多数插件是 2026 年 12 月基于 Pi Roam 1.10.0 或本地 release 写的，插件 API 可能随构建变化。请把所有条目当作实验性内容。
+> **状态：pre-release。** `@earendil-works/pi-roam` 已发布到 npm（最新 1.11.0，2026-12-21），但绝大多数插件是 2026 年 12 月基于 Pi Roam 1.10.0 或 1.11.0 写的，插件 API 可能随构建变化。请把所有条目当作实验性内容。
 
 Pi Roam 插件是一个带 `plugin.json` + `plugin.ts` 的仓库或目录（按需再加 `server.ts`、`worker.ts`、`web.tsx` facet），只能从 `@earendil-works/pi-roam/v1*` 导入 API。Pi **coding agent** 的扩展（`pi.extensions` / `ExtensionAPI`）是另一套系统，不能装进 Pi Roam。
 
@@ -31,6 +31,7 @@ pi-roam plugin install <folder>
 ## 官方资源
 
 - [Pi Roam 源码](https://github.com/earendil-works/pi/tree/main/apps/roam) — 服务端、`pi-roam` 命令和插件 API。
+- [Pi Roam npm 包](https://www.npmjs.com/package/@earendil-works/pi-roam) — 已发布的 `@earendil-works/pi-roam` 包。
 - [写一个插件](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/writing-plugins.md) — 从 `pi-roam plugin new` 到发布 npm。
 - [插件配方](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/recipes.md) — 最小插件、带视图的 kind、角色与 tick。
 - [内置插件](https://github.com/earendil-works/pi/tree/main/apps/roam/plugins) — 约 45 个第一方插件（`coding`、`files`、`terminals`、`mcp`、`subagents`、`radius`…），也是最好的参考代码。
@@ -89,6 +90,7 @@ pi-roam plugin install <folder>
 
 - [avnsiva/pi-roam-hooks](https://github.com/avnsiva/pi-roam-hooks)（npm `pi-roam-code`）— 是 **pi-coding-agent** 扩展（`pi.extensions` + `@earendil-works/pi-coding-agent`），不是 Pi Roam 插件。
 - [`@roam-agent/roam`](https://www.npmjs.com/package/@roam-agent/roam) — 给 Pi coding agent CLI 用的 "roam override layer"，与 Pi Roam 无关。
+- [`pi-roam`](https://www.npmjs.com/package/pi-roam) — w-winter 的 dot314 仓库里已废弃的 **pi-coding-agent** 扩展（tmux 会话接管），与 Pi Roam 无关。
 - [KjetilTeigen/PiRoam](https://github.com/KjetilTeigen/PiRoam) — 在 WLAN Pi 上监控 iPhone Wi-Fi 漫游的项目，无关。
 
 ## 参与贡献
