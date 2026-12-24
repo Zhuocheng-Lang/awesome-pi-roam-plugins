@@ -50,6 +50,7 @@ pi-roam plugin install <folder>
 
 | 插件 | 作者 | 作用 |
 | --- | --- | --- |
+| [artale.isf](https://github.com/arosstale/pi-roam-isf) | [arosstale](https://github.com/arosstale) | 在 coding 侧栏显示工厂的队列：安排新工作、批准或拒绝、马上跑一轮，并查看近循环与循环外的状态。只读工厂的 SQLite 状态，决定和动作调用工厂自己的 CLI。基于 Pi Roam 1.11.0。安装：`pi-roam plugin install git:github.com/arosstale/pi-roam-isf` |
 | [atlas.github](https://github.com/PepijnSenders/pi-roam-plugins) | [PepijnSenders](https://github.com/PepijnSenders) | 给 coding 会话加 "Pull request" 面板和 chip：当前 PR、checks、reviews、未解决的 review thread；人和 agent 可以 watch 一个 PR，状态变化时收到会话消息。通过会话机器上的 `gh` 读取，不存 token。安装：`pi-roam plugin install git:github.com/PepijnSenders/pi-roam-plugins@v0.3.0 --yes` |
 | [Conversation Toolkit](https://github.com/jerrywu001/pi-roam-plugins/tree/main/packages/conversation-nav) | [jerrywu001](https://github.com/jerrywu001) | 在当前会话中悬停刻度预览对话、搜索消息、添加书签，也可以暂存草稿，先问一个短问题。基于 Pi Roam 1.11.0 构建。安装：`pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit` |
 | [pi-roam-ardia](https://github.com/dbachelder/pi-roam-ardia) | [dbachelder](https://github.com/dbachelder) | 聊天旁的面板，实时显示你自己的 [Ardia](https://ardia.dev) 浏览器标签页（保留登录状态），你和 agent 可以轮流操作。Ardia 可以运行在另一台机器上，通过 Pi Roam 的连接或 SSH 访问。基于 Pi Roam 1.11.0 构建。安装：`pi-roam plugin install npm:@dbachelder/pi-roam-ardia` |
