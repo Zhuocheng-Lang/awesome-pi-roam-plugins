@@ -76,6 +76,7 @@ pi-roam plugin install <folder>
 | --- | --- | --- |
 | [pi-gamelab](https://github.com/badlogic/pi-gamelab) | [badlogic](https://github.com/badlogic) (Pi author) | "Leo's game lab": a workspace kind with a robot face and voice loop that makes and opens self-contained HTML5 games, with a kid-safety instructions starter and a speech service thing. Source only; no public release. |
 | [pi-roam-odin](https://github.com/ClickPM/pi-roam-odin) | [ClickPM](https://github.com/ClickPM) | Experimental zero-fork native UI for Pi Roam: Odin + WebGPU rendering inside the official macOS SwiftUI and Windows WinUI 3 shells, with instant switching to the classic WebView. Not a standard plugin; a shell/UI replacement. |
+| [sudoish.themes](https://github.com/sudoish/pi-themes) | [sudoish](https://github.com/sudoish) | Four dark themes in Pi's own Theme list, in the settings and the command menu: Babi (pink and mint on near-black), Gruvbox Dark, Dracula and One Dark. It replaces the settings' choice rows to add them. Tested on Pi Roam 1.10 and 1.11; no npm release. Install: `pi-roam plugin install git:github.com/sudoish/pi-themes` |
 
 ## Plugin Collections
 

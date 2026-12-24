@@ -76,6 +76,7 @@ pi-roam plugin install <folder>
 | --- | --- | --- |
 | [pi-gamelab](https://github.com/badlogic/pi-gamelab) | [badlogic](https://github.com/badlogic)（Pi 作者） | "Leo's game lab"：一个 workspace kind，带机器人脸和语音循环，用来生成并打开自包含的 HTML5 游戏，附带儿童安全提示词 starter 和语音服务 thing。仅源码，无公开发布。 |
 | [pi-roam-odin](https://github.com/ClickPM/pi-roam-odin) | [ClickPM](https://github.com/ClickPM) | 零分叉实验性原生 UI：在官方 macOS SwiftUI 和 Windows WinUI 3 外壳里用 Odin + WebGPU 渲染，可瞬时切回经典 WebView。它不是标准插件，而是外壳/UI 替换。 |
+| [sudoish.themes](https://github.com/sudoish/pi-themes) | [sudoish](https://github.com/sudoish) | 在 Pi 自带的主题列表（设置和命令菜单）中加入四款深色主题：Babi（近黑底色配粉色与薄荷绿）、Gruvbox Dark、Dracula 和 One Dark。为此它会替换设置中的选项行。已在 Pi Roam 1.10 和 1.11 上测试；暂无 npm 发布。安装：`pi-roam plugin install git:github.com/sudoish/pi-themes` |
 
 ## 插件合集
 
