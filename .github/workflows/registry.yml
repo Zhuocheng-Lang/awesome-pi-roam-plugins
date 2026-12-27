@@ -24,3 +24,7 @@ jobs:
         run: npm run check
       - name: Run tests
         run: npm test
+      - name: Install lint tooling (no lifecycle scripts)
+        run: npm ci --ignore-scripts
+      - name: Run awesome-lint
+        run: npm run lint:awesome

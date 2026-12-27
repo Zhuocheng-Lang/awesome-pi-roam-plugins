@@ -236,11 +236,11 @@ test('renderPluginRow renders notes, default labels, custom labels, and null ins
 
   assert.equal(
     renderPluginRow(plugin, 'en'),
-    '| [pi-roam-demo](https://github.com/octocat/pi-roam-demo) | [octocat](https://github.com/octocat) (Pi author) | Does things. No npm release. Install: `pi-roam plugin install git:github.com/octocat/pi-roam-demo` |',
+    '| [pi-roam-demo](https://github.com/octocat/pi-roam-demo) | octocat (Pi author) | Does things. No npm release. Install: `pi-roam plugin install git:github.com/octocat/pi-roam-demo` |',
   );
   assert.equal(
     renderPluginRow(plugin, 'zh'),
-    '| [pi-roam-demo](https://github.com/octocat/pi-roam-demo) | [octocat](https://github.com/octocat)（Pi 作者） | 做演示。暂无 npm 发布。安装：`pi-roam plugin install git:github.com/octocat/pi-roam-demo` |',
+    '| [pi-roam-demo](https://github.com/octocat/pi-roam-demo) | octocat（Pi 作者） | 做演示。暂无 npm 发布。安装：`pi-roam plugin install git:github.com/octocat/pi-roam-demo` |',
   );
 
   const custom = { ...plugin, installLabel: { en: 'Install from a local checkout', zh: '从本地目录安装' } };
@@ -251,7 +251,7 @@ test('renderPluginRow renders notes, default labels, custom labels, and null ins
   delete noInstall.authorNote;
   assert.equal(
     renderPluginRow(noInstall, 'en'),
-    '| [pi-roam-demo](https://github.com/octocat/pi-roam-demo) | [octocat](https://github.com/octocat) | Does things. No npm release. |',
+    '| [pi-roam-demo](https://github.com/octocat/pi-roam-demo) | octocat | Does things. No npm release. |',
   );
 });
 
@@ -309,8 +309,18 @@ test('npm run sync canonicalizes unsorted registry.json and regenerates both REA
 
   const afterEn = fs.readFileSync(path.join(dir, 'README.md'), 'utf8');
   const afterZh = fs.readFileSync(path.join(dir, 'README.zh-CN.md'), 'utf8');
-  assert.ok(afterEn.includes('| [aaa-demo](https://github.com/octocat/aaa-demo) | [octocat](https://github.com/octocat) | A brand-new test plugin. |'));
-  assert.ok(afterZh.includes('| [aaa-demo](https://github.com/octocat/aaa-demo) | [octocat](https://github.com/octocat) | 一个新的测试插件。 |'));
+  const parseRowCells = line => line.split('|').slice(1, -1).map(cell => cell.trim());
+  const findRow = (text, name) => text.split('\n').find(line => line.startsWith(`| [${name}](`));
+  assert.deepEqual(parseRowCells(findRow(afterEn, 'aaa-demo')), [
+    '[aaa-demo](https://github.com/octocat/aaa-demo)',
+    'octocat',
+    'A brand-new test plugin.',
+  ]);
+  assert.deepEqual(parseRowCells(findRow(afterZh, 'aaa-demo')), [
+    '[aaa-demo](https://github.com/octocat/aaa-demo)',
+    'octocat',
+    '一个新的测试插件。',
+  ]);
   assert.ok(afterEn.indexOf('[aaa-demo]') < afterEn.indexOf('[pi-roam-approvals]'));
   assert.ok(afterEn.includes(customLine), 'hand-written prose outside markers must be preserved');
   assert.ok(!afterEn.includes('    "description"'));
@@ -420,10 +430,26 @@ test('both READMEs render exactly one table row per plugin with matching URLs an
   }
   registry.plugins.forEach((plugin, index) => {
     for (const locale of LOCALES) {
-      assert.ok(rowsByLocale[locale][index].startsWith(`| [${plugin.name}](${plugin.url}) |`), `${plugin.name} row ${index} in ${locale}`);
+      const cells = rowsByLocale[locale][index].split('|').slice(1, -1).map(cell => cell.trim());
+      assert.equal(cells[0], `[${plugin.name}](${plugin.url})`, `${plugin.name} row ${index} in ${locale}`);
+      assert.equal(cells.length, 3, `${plugin.name} cell count in ${locale}`);
       if (plugin.install !== null) {
-        assert.ok(rowsByLocale[locale][index].endsWith(`\`${plugin.install}\` |`), `install command in ${locale} for ${plugin.name}`);
+        assert.ok(cells[2].endsWith(`\`${plugin.install}\``), `install command in ${locale} for ${plugin.name}`);
       }
     }
   });
+
+  // Every table in the generated block must have pipes aligned at identical columns (awesome-lint table-pipe-alignment).
+  for (const locale of LOCALES) {
+    const file = locale === 'en' ? 'README.md' : 'README.zh-CN.md';
+    const readme = fs.readFileSync(path.join(repoRoot, file), 'utf8');
+    const block = readme.slice(readme.indexOf(PLUGINS_START), readme.indexOf(PLUGINS_END));
+    const tables = block.split(/\n\n+/).filter(chunk => chunk.startsWith('|'));
+    assert.ok(tables.length > 0);
+    for (const table of tables) {
+      const lines = table.split('\n');
+      const pipeCols = lines.map(line => [...line].map((ch, i) => (ch === '|' ? i : -1)).filter(i => i >= 0));
+      for (const cols of pipeCols) assert.deepEqual(cols, pipeCols[0], `${locale} table pipes must align: ${table.slice(0, 120)}`);
+    }
+  }
 });

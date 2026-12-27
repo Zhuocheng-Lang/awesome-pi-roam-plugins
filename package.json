@@ -8,6 +8,10 @@
   "scripts": {
     "sync": "node scripts/sync-readme.mjs",
     "check": "node scripts/sync-readme.mjs --check",
-    "test": "node --test"
+    "test": "node --test",
+    "lint:awesome": "awesome-lint"
+  },
+  "devDependencies": {
+    "awesome-lint": "2.3.0"
   }
 }

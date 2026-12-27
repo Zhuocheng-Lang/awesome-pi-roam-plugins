@@ -7,7 +7,7 @@ Thanks for helping track the Pi Roam plugin ecosystem. Open a pull request that 
 [`registry.json`](./registry.json) is the **single source of truth** for plugin entries and categories.
 
 - **Do not edit the Community Plugins tables** (or the Community Plugins sub-items in **Contents**) in `README.md` or `README.zh-CN.md` by hand. They are generated from `registry.json` and CI rejects out-of-sync changes.
-- Only edit non-plugin sections (Official Resources, Plugin Collections, Not Pi Roam Plugins, intro text) directly in both READMEs.
+- Only edit non-plugin sections (Official Resources, Plugin Collections, Not Pi Roam Plugins, intro text) directly in both READMEs. Keep bullet items in ` - ` (ASCII hyphen, not em/en dash) format with no repeated link targets so `awesome-lint` stays green.
 - Schema and consumers: `registry.json` follows `registry.schema.json` (JSON Schema draft 2020-12, `"schemaVersion": 1`). Websites, bots, and MCP servers can read the published JSON directly at <https://raw.githubusercontent.com/Zhuocheng-Lang/awesome-pi-roam-plugins/main/registry.json>.
 
 Tooling uses only built-in Node.js APIs (**Node.js 20+**, zero dependencies — `npm install` is not needed):
@@ -16,6 +16,7 @@ Tooling uses only built-in Node.js APIs (**Node.js 20+**, zero dependencies — 
 npm run sync    # validate registry.json, sort/format it, and regenerate both READMEs
 npm run check   # verify registry.json and both READMEs are in sync (what CI runs)
 npm test        # run unit tests
+npm run lint:awesome # optional locally after `npm ci`; runs awesome-lint (also enforced in CI)
 ```
 
 ## What belongs here
@@ -61,7 +62,7 @@ Example entry (add inside `plugins`, not at the top level):
 | `name` | Yes | Plugin or package name, not a marketing tagline. Unique (case-insensitive). |
 | `category` | Yes | One of the `categories[].id` values defined in `registry.json`. |
 | `url` | Yes | `https://` URL of the plugin repository or monorepo subfolder. Unique across entries. |
-| `author` | Yes | Author handle or name (used as the link text). |
+| `author` | Yes | Author handle or name (shown as plain text in the Author column to avoid repeated profile links). |
 | `authorUrl` | Yes | `https://` URL of the author's profile. |
 | `authorNote` | No | `{ "en", "zh" }` note shown in parentheses after the author, e.g. `{ "en": "Pi author", "zh": "Pi 作者" }`. |
 | `description` | Yes | `{ "en", "zh" }` factual sentences: what it adds, where it runs, Pi Roam version when stated, release status. End with sentence punctuation (`.` or `。`). **Never** put the install command here. |

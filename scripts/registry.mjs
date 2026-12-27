@@ -38,8 +38,6 @@ export const LOCALE_CONFIG = {
   },
 };
 
-const TABLE_SEPARATOR = '| --- | --- | --- |';
-
 function isPlainObject(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -308,10 +306,10 @@ export function renderPluginRow(plugin, locale) {
   const cfg = LOCALE_CONFIG[locale];
   if (!cfg) throw new Error(`Unsupported locale: ${locale}`);
 
-  const authorLink = `[${plugin.author}](${plugin.authorUrl})`;
+  const authorText = plugin.author;
   const authorCell = plugin.authorNote
-    ? (locale === 'zh' ? `${authorLink}（${plugin.authorNote.zh}）` : `${authorLink} (${plugin.authorNote.en})`)
-    : authorLink;
+    ? (locale === 'zh' ? `${authorText}（${plugin.authorNote.zh}）` : `${authorText} (${plugin.authorNote.en})`)
+    : authorText;
 
   let what = plugin.description[locale];
   if (plugin.install !== null) {
@@ -324,15 +322,32 @@ export function renderPluginRow(plugin, locale) {
   return `| [${plugin.name}](${plugin.url}) | ${authorCell} | ${what} |`;
 }
 
+function splitTableCells(line) {
+  return line.split('|').slice(1, -1).map(cell => cell.trim());
+}
+
+function renderAlignedTable(headerLine, bodyLines) {
+  const header = splitTableCells(headerLine);
+  const rows = bodyLines.map(splitTableCells);
+  const columns = header.length;
+  const widths = Array.from({ length: columns }, (_, col) =>
+    Math.max(3, ...[header, ...rows].map(row => (row[col] ?? '').length)),
+  );
+  const formatRow = cells => `| ${cells.map((cell, col) => (cell ?? '').padEnd(widths[col])).join(' | ')} |`;
+  const separator = `| ${widths.map(width => '-'.repeat(width)).join(' | ')} |`;
+  return [formatRow(header), separator, ...rows.map(formatRow)];
+}
+
 export function renderCommunitySections(registry, locale) {
   const cfg = LOCALE_CONFIG[locale];
   const lines = [];
   for (const category of nonEmptyCategories(registry)) {
     if (lines.length > 0) lines.push('');
-    lines.push(`### ${category.name[locale]}`, '', cfg.tableHeader, TABLE_SEPARATOR);
-    for (const plugin of registry.plugins.filter(item => item.category === category.id)) {
-      lines.push(renderPluginRow(plugin, locale));
-    }
+    lines.push(`### ${category.name[locale]}`, '');
+    const body = registry.plugins
+      .filter(item => item.category === category.id)
+      .map(plugin => renderPluginRow(plugin, locale));
+    lines.push(...renderAlignedTable(cfg.tableHeader, body));
   }
   return lines;
 }

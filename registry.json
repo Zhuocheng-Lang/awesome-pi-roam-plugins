@@ -70,7 +70,7 @@
     {
       "name": "atlas.github",
       "category": "developer-tools-integrations",
-      "url": "https://github.com/PepijnSenders/pi-roam-plugins",
+      "url": "https://github.com/PepijnSenders/pi-roam-plugins/tree/main/github",
       "author": "PepijnSenders",
       "authorUrl": "https://github.com/PepijnSenders",
       "description": {
