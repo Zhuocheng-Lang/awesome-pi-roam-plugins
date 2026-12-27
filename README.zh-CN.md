@@ -19,6 +19,7 @@ pi-roam plugin install <folder>
 - [社区插件](#社区插件)
   - [权限与审批](#权限与审批)
   - [开发者工具与集成](#开发者工具与集成)
+  - [联网搜索与浏览](#联网搜索与浏览)
   - [本地化](#本地化)
   - [趣味与实验](#趣味与实验)
 - [插件合集](#插件合集)
@@ -57,6 +58,15 @@ pi-roam plugin install <folder>
 - [pi-token-gauge](https://github.com/mikeyobrien/pi-token-gauge) - 在输入框下方实时估算每秒生成的 token 数。回复结束后，用上报的输出 token 数除以浏览器观测到的生成时长；基于 Pi Roam 1.11.0 开发。作者：mikeyobrien。安装：`pi-roam plugin install git:github.com/mikeyobrien/pi-token-gauge`。
 - [sudoish.ask](https://github.com/sudoish/pi-ask) - 让 agent 以会话卡片而非文字提问：单选、多选、是或否，或书面回答，逐题进行，并标出 agent 推荐的选项。agent 会等待回答，服务端重启后也不丢失。已在 Pi Roam 1.10 和 1.11 上测试；暂无 npm 发布。作者：sudoish。安装：`pi-roam plugin install git:github.com/sudoish/pi-ask`。
 - [sudoish.vim](https://github.com/sudoish/pi-vim) - 为页面提供 Vim 按键：普通、插入和可视模式，可在会话和文件中移动的光标，窗格与会话切换，链接提示，以及可绑定任意 Pi 命令的自定义键位文件（保存即生效）。已在 Pi Roam 1.10 和 1.11 上测试；暂无 npm 发布。作者：sudoish。安装：`pi-roam plugin install git:github.com/sudoish/pi-vim`。
+
+### 联网搜索与浏览
+
+- [pi-roam-browser](https://github.com/IgorWarzocha/howaboua-agent-stuff/tree/main/roam/plugins/browser) - 通过 CDP 控制 Chromium 浏览器，在对话旁提供实时画面面板，支持代理、隐私和个人三种浏览器配置，并可在登录或验证码时交给人处理。需要 Pi Roam 1.12 或更高版本，以及装有 Chromium 或 Chrome 的机器上 Node.js 22.4 或更高版本。作者：Howaboua。安装：`pi-roam plugin install npm:@howaboua/pi-roam-browser`。
+- [pi-roam-codex-web-run](https://github.com/IgorWarzocha/howaboua-agent-stuff/tree/main/roam/plugins/codex-web-run) - 通过 Codex Web Run 和 OpenAI Codex 或 ChatGPT 登录来搜索网页与图片、打开页面、跟随链接和页内查找，任何对话模型都能使用；搜索计入 ChatGPT 订阅额度，搜索模型可选。基于 Pi Roam 1.11.0 构建。作者：Howaboua。安装：`pi-roam plugin install npm:@howaboua/pi-roam-codex-web-run`。
+- [pi-roam-power-pack](https://github.com/shariqriazz/pi-roam-power-pack) - 包含六个可单独开关的插件的套件：Firecrawl 联网搜索、JavaScript 渲染抓取和开发者搜索（API 密钥保存在 Pi 的加密密钥库中），以及防 SSRF 的 `fetch` 工具，另有任务列表、上下文压缩、媒体理解和子代理编排插件。需要 Pi Roam 1.10 或更高版本。作者：shariqriazz。安装：`pi-roam plugin install npm:pi-roam-power-pack`。
+- [pi-roam-web-access](https://github.com/fu5ha/pi-roam-web-access) - 通过 Agent 工作所在机器上的 `npx` 启动 pi-web-access 的 MCP 服务，在 code mode 中提供 `web_search`、`fetch_content`、`get_search_content` 和 `source_check` 工具，并沿用该机器的 pi-web-access 配置。暂无 npm 发布；需要 Node.js 22.19 或更高版本及 `npx`，以及 Pi Roam 1.10 或更高版本。作者：fu5ha。安装：`pi-roam plugin install git:github.com/fu5ha/pi-roam-web-access`。
+- [pi-roam-web-search](https://github.com/PosvdM/pi-roam-web-search) - 给 Agent 提供 `web_search`，主对话使用 Gemini 时还提供 `url_context`，由当前模型供应商自带的搜索工具和登录完成，不需要额外密钥。支持 Anthropic、OpenAI Responses、Azure、Codex 和 Google 协议，不支持 DeepSeek 等 `openai-completions` 模型，也不能用于虚拟模型。需要 Pi Roam 1.10 或更高版本；同一个 npm 包也可作为 Pi 编码 agent 扩展使用。作者：PosvdM。安装：`pi-roam plugin install npm:pi-roam-web-search`。
+- [roam-web-search](https://github.com/Eldadkro/roam-web-search) - 在 code mode 中给 Agent 提供 `web_search`、`fetch_content`、`get_search_content` 和 `source_check`，基于 pi-web-access，可用无密钥的 Exa 或 DuckDuckGo、ChatGPT 登录或单独的 API 密钥，并在对话里显示来源卡片。已在 Pi Roam 1.10.0 上测试；暂无 npm 发布，安装前需要克隆仓库并在本地构建。作者：Eldadkro。从本地目录安装：`pi-roam plugin install "$PWD"`。
 
 ### 本地化
 
