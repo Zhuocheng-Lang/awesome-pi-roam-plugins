@@ -19,6 +19,7 @@ pi-roam plugin install <folder>
 - [Community Plugins](#community-plugins)
   - [Approvals & Safety](#approvals--safety)
   - [Developer Tools & Integrations](#developer-tools--integrations)
+  - [Web Search & Browsing](#web-search--browsing)
   - [Localization](#localization)
   - [Fun & Experiments](#fun--experiments)
 - [Plugin Collections](#plugin-collections)
@@ -57,6 +58,15 @@ Plugin entries are maintained in [`registry.json`](./registry.json); the lists b
 - [pi-token-gauge](https://github.com/mikeyobrien/pi-token-gauge) - Shows estimated live tokens/s in the composer, then reported output tokens divided by the time the browser observed. Built against Pi Roam 1.11.0. Author: mikeyobrien. Install: `pi-roam plugin install git:github.com/mikeyobrien/pi-token-gauge`.
 - [sudoish.ask](https://github.com/sudoish/pi-ask) - Agents ask their questions as a card in the chat instead of text: pick one, pick several, yes or no, or a written answer, one question after another, with the agent's recommendation marked. The agent waits for the answers, across restarts too. Tested on Pi Roam 1.10 and 1.11; no npm release. Author: sudoish. Install: `pi-roam plugin install git:github.com/sudoish/pi-ask`.
 - [sudoish.vim](https://github.com/sudoish/pi-vim) - Vim keys for the page: normal, insert and visual mode, a cursor in conversations and files, pane and session movement, link hints, and your own keymap over any Pi command, in a file that applies on save. Tested on Pi Roam 1.10 and 1.11; no npm release. Author: sudoish. Install: `pi-roam plugin install git:github.com/sudoish/pi-vim`.
+
+### Web Search & Browsing
+
+- [pi-roam-browser](https://github.com/IgorWarzocha/howaboua-agent-stuff/tree/main/roam/plugins/browser) - Controls a Chromium browser over CDP with a live screencast pane beside the chat, separate agent, private, and personal browser profiles, and human handoff for logins and captchas. Requires Pi Roam 1.12 or later, and Node.js 22.4 or later with Chromium or Chrome on the machine with the browser. Author: Howaboua. Install: `pi-roam plugin install npm:@howaboua/pi-roam-browser`.
+- [pi-roam-codex-web-run](https://github.com/IgorWarzocha/howaboua-agent-stuff/tree/main/roam/plugins/codex-web-run) - Searches the web and images, opens pages, follows links, and finds text through Codex Web Run using an OpenAI Codex or ChatGPT sign-in, so any chat model can use it; searches count toward the ChatGPT subscription and the search model is selectable. Built against Pi Roam 1.11.0. Author: Howaboua. Install: `pi-roam plugin install npm:@howaboua/pi-roam-codex-web-run`.
+- [pi-roam-power-pack](https://github.com/shariqriazz/pi-roam-power-pack) - A suite of six toggleable plugins including Firecrawl web search, JavaScript-rendered scraping, and developer search with the API key kept in Pi's secrets vault, plus an SSRF-safe `fetch` tool and task, compaction, media, and subagent plugins. Requires Pi Roam 1.10 or later. Author: shariqriazz. Install: `pi-roam plugin install npm:pi-roam-power-pack`.
+- [pi-roam-web-access](https://github.com/fu5ha/pi-roam-web-access) - Exposes pi-web-access's `web_search`, `fetch_content`, `get_search_content`, and `source_check` tools in code mode by starting its MCP server through `npx` on the machine the agent works on, using that machine's pi-web-access configuration. No npm release; requires Node.js 22.19 or later with `npx` and Pi Roam 1.10 or later. Author: fu5ha. Install: `pi-roam plugin install git:github.com/fu5ha/pi-roam-web-access`.
+- [pi-roam-web-search](https://github.com/PosvdM/pi-roam-web-search) - Gives agents `web_search` and, when the main conversation uses Gemini, `url_context`, by using the current model provider's own built-in search tool and login with no extra API key. Supports Anthropic, OpenAI Responses, Azure, Codex, and Google protocols but not `openai-completions` models such as DeepSeek, and does not work with virtual models. Requires Pi Roam 1.10 or later; the same npm package is also a Pi coding agent extension. Author: PosvdM. Install: `pi-roam plugin install npm:pi-roam-web-search`.
+- [roam-web-search](https://github.com/Eldadkro/roam-web-search) - Gives agents `web_search`, `fetch_content`, `get_search_content`, and `source_check` in code mode, built on pi-web-access with keyless Exa or DuckDuckGo search, a ChatGPT sign-in, or separate API keys, plus transcript source cards. Tested with Pi Roam 1.10.0; no npm release, and the repository must be cloned and built before installing. Author: Eldadkro. Install from a local checkout: `pi-roam plugin install "$PWD"`.
 
 ### Localization
 
