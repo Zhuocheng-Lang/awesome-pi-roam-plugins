@@ -1,0 +1,263 @@
+{
+  "$schema": "./registry.schema.json",
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "approvals-safety",
+      "name": {
+        "en": "Approvals & Safety",
+        "zh": "权限与审批"
+      }
+    },
+    {
+      "id": "developer-tools-integrations",
+      "name": {
+        "en": "Developer Tools & Integrations",
+        "zh": "开发者工具与集成"
+      }
+    },
+    {
+      "id": "networking-hosting",
+      "name": {
+        "en": "Networking & Hosting",
+        "zh": "网络与托管"
+      }
+    },
+    {
+      "id": "localization",
+      "name": {
+        "en": "Localization",
+        "zh": "本地化"
+      }
+    },
+    {
+      "id": "fun-experiments",
+      "name": {
+        "en": "Fun & Experiments",
+        "zh": "趣味与实验"
+      }
+    }
+  ],
+  "plugins": [
+    {
+      "name": "pi-roam-approvals",
+      "category": "approvals-safety",
+      "url": "https://github.com/badlogic/pi-roam-approvals",
+      "author": "badlogic",
+      "authorUrl": "https://github.com/badlogic",
+      "authorNote": {
+        "en": "Pi author",
+        "zh": "Pi 作者"
+      },
+      "description": {
+        "en": "Bash rules (`allow`, `ask`, `deny`, `otherwise`) and approvals: an `ask` command parks until a person answers on the request card or in the Inbox, across server restarts. README calls it an example of a pattern more than a product. No npm release; built against a local release.",
+        "zh": "Bash 规则（`allow`、`ask`、`deny`、`otherwise`）与审批：命中 `ask` 的命令会挂起，等人在会话卡片或 Inbox 里回答，跨服务端重启仍有效。README 自称是模式示例而非产品。无 npm 发布，需按本地 release 构建。"
+      },
+      "install": null
+    },
+    {
+      "name": "artale.isf",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/arosstale/pi-roam-isf",
+      "author": "arosstale",
+      "authorUrl": "https://github.com/arosstale",
+      "description": {
+        "en": "The factory’s queue in the coding rail: queue work, approve or reject it, run a pass, and see the near loop and the out-of-loop contract. Reads the factory’s SQLite state read-only; decisions and actions run the factory’s own CLI. Built against Pi Roam 1.11.0.",
+        "zh": "在 coding 侧栏显示工厂的队列：安排新工作、批准或拒绝、马上跑一轮，并查看近循环与循环外的状态。只读工厂的 SQLite 状态，决定和动作调用工厂自己的 CLI。基于 Pi Roam 1.11.0。"
+      },
+      "install": "pi-roam plugin install git:github.com/arosstale/pi-roam-isf"
+    },
+    {
+      "name": "atlas.github",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/PepijnSenders/pi-roam-plugins",
+      "author": "PepijnSenders",
+      "authorUrl": "https://github.com/PepijnSenders",
+      "description": {
+        "en": "A \"Pull request\" pane and chip in a coding session: current PR, checks, reviews, unresolved threads; agents and people can watch a PR and get messaged on changes. Uses `gh` on the session's machine, stores no token.",
+        "zh": "给 coding 会话加 \"Pull request\" 面板和 chip：当前 PR、checks、reviews、未解决的 review thread；人和 agent 可以 watch 一个 PR，状态变化时收到会话消息。通过会话机器上的 `gh` 读取，不存 token。"
+      },
+      "install": "pi-roam plugin install git:github.com/PepijnSenders/pi-roam-plugins@v0.3.0 --yes"
+    },
+    {
+      "name": "Conversation Toolkit",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/jerrywu001/pi-roam-plugins/tree/main/packages/conversation-nav",
+      "author": "jerrywu001",
+      "authorUrl": "https://github.com/jerrywu001",
+      "description": {
+        "en": "Preview turns on a timeline, search and bookmark messages in the current conversation, or stash a draft to ask a quick question. Built against Pi Roam 1.11.0.",
+        "zh": "在当前会话中悬停刻度预览对话、搜索消息、添加书签，也可以暂存草稿，先问一个短问题。基于 Pi Roam 1.11.0 构建。"
+      },
+      "install": "pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit"
+    },
+    {
+      "name": "pi-roam-ardia",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/dbachelder/pi-roam-ardia",
+      "author": "dbachelder",
+      "authorUrl": "https://github.com/dbachelder",
+      "description": {
+        "en": "A pane beside the chat with a live tab of your own [Ardia](https://ardia.dev) browser, sign-ins included, which you and the agent take turns using. Ardia can run on another machine, reached through Pi Roam's connection or SSH. Built against Pi Roam 1.11.0.",
+        "zh": "聊天旁的面板，实时显示你自己的 [Ardia](https://ardia.dev) 浏览器标签页（保留登录状态），你和 agent 可以轮流操作。Ardia 可以运行在另一台机器上，通过 Pi Roam 的连接或 SSH 访问。基于 Pi Roam 1.11.0 构建。"
+      },
+      "install": "pi-roam plugin install npm:@dbachelder/pi-roam-ardia"
+    },
+    {
+      "name": "pi-roam-factory",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/souliane/pi-roam-factory",
+      "author": "souliane",
+      "authorUrl": "https://github.com/souliane",
+      "description": {
+        "en": "A software factory for your GitHub repositories: one agent turns an issue into a pull request, another reviews it, and it merges by itself or after your yes. Alpha, made for and tested with Pi Roam 1.11.0. No npm release.",
+        "zh": "面向 GitHub 仓库的软件工厂：一个代理把 issue 做成拉取请求，另一个代理审查，然后自动合并，或经你同意后合并。Alpha 版，针对 Pi Roam 1.11.0 开发和测试。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/souliane/pi-roam-factory"
+    },
+    {
+      "name": "pi-roam-speedometer",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/prinpal/pi-roam-speedometer",
+      "author": "prinpal",
+      "authorUrl": "https://github.com/prinpal",
+      "description": {
+        "en": "Shows how fast each AI answer is generated: the exact tokens-per-second rate under each finished reply in the transcript, and a live estimate in the composer footer while it streams. Built against Pi Roam 1.10.0; no npm release.",
+        "zh": "显示 AI 回答的生成速度：在会话记录里每条已完成回答的底部显示精确的每秒 Token 数，并在流式生成时于输入框底栏显示实时估算。基于 Pi Roam 1.10.0 构建；暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/prinpal/pi-roam-speedometer@v0.1.0 --yes"
+    },
+    {
+      "name": "pi-roam-stats",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/kapdon/pi-roam-stats",
+      "author": "kapdon",
+      "authorUrl": "https://github.com/kapdon",
+      "description": {
+        "en": "A local-first usage dashboard in the session pane: project-grouped timelines, model/token/cache metrics, cost attribution, context growth, tool and agent rollups, and turn-level inspection. Built against Pi Roam 1.10.0; no npm release.",
+        "zh": "会话窗格中的本地使用分析面板：按项目分组的时间线、模型/Token/缓存指标、成本归因、上下文增长、工具与 agent 汇总，以及逐轮检查。基于 Pi Roam 1.10.0 构建；暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/kapdon/pi-roam-stats@v0.1.0 --yes"
+    },
+    {
+      "name": "pi-roam-threads",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/dbachelder/pi-roam-threads",
+      "author": "dbachelder",
+      "authorUrl": "https://github.com/dbachelder",
+      "description": {
+        "en": "A sidebar tab that groups sessions into Inbox, Working, Snoozed, Settled and Archived, with snooze times and each session's pull requests (read through `gh` on the session's machine). Built against Pi Roam 1.11.0.",
+        "zh": "侧边栏标签页，把会话分为 Inbox、Working、Snoozed、Settled 和 Archived 几组，支持定时 snooze，并显示每个会话的 pull request（通过会话机器上的 `gh` 读取）。基于 Pi Roam 1.11.0 构建。"
+      },
+      "install": "pi-roam plugin install npm:@dbachelder/pi-roam-threads"
+    },
+    {
+      "name": "pi-token-gauge",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/mikeyobrien/pi-token-gauge",
+      "author": "mikeyobrien",
+      "authorUrl": "https://github.com/mikeyobrien",
+      "description": {
+        "en": "Shows estimated live tokens/s in the composer, then reported output tokens divided by the time the browser observed. Built against Pi Roam 1.11.0.",
+        "zh": "在输入框下方实时估算每秒生成的 token 数。回复结束后，用上报的输出 token 数除以浏览器观测到的生成时长；基于 Pi Roam 1.11.0 开发。"
+      },
+      "install": "pi-roam plugin install git:github.com/mikeyobrien/pi-token-gauge"
+    },
+    {
+      "name": "sudoish.ask",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/sudoish/pi-ask",
+      "author": "sudoish",
+      "authorUrl": "https://github.com/sudoish",
+      "description": {
+        "en": "Agents ask their questions as a card in the chat instead of text: pick one, pick several, yes or no, or a written answer, one question after another, with the agent's recommendation marked. The agent waits for the answers, across restarts too. Tested on Pi Roam 1.10 and 1.11; no npm release.",
+        "zh": "让 agent 以会话卡片而非文字提问：单选、多选、是或否，或书面回答，逐题进行，并标出 agent 推荐的选项。agent 会等待回答，服务端重启后也不丢失。已在 Pi Roam 1.10 和 1.11 上测试；暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/sudoish/pi-ask"
+    },
+    {
+      "name": "sudoish.vim",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/sudoish/pi-vim",
+      "author": "sudoish",
+      "authorUrl": "https://github.com/sudoish",
+      "description": {
+        "en": "Vim keys for the page: normal, insert and visual mode, a cursor in conversations and files, pane and session movement, link hints, and your own keymap over any Pi command, in a file that applies on save. Tested on Pi Roam 1.10 and 1.11; no npm release.",
+        "zh": "为页面提供 Vim 按键：普通、插入和可视模式，可在会话和文件中移动的光标，窗格与会话切换，链接提示，以及可绑定任意 Pi 命令的自定义键位文件（保存即生效）。已在 Pi Roam 1.10 和 1.11 上测试；暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/sudoish/pi-vim"
+    },
+    {
+      "name": "pi-public-address",
+      "category": "networking-hosting",
+      "url": "https://github.com/badlogic/pi-public-address",
+      "author": "badlogic",
+      "authorUrl": "https://github.com/badlogic",
+      "authorNote": {
+        "en": "Pi author",
+        "zh": "Pi 作者"
+      },
+      "description": {
+        "en": "Lets a Pi behind a reverse proxy or tunnel accept its public `Host` names (Pi's HTTP server refuses unknown hosts). Seeds a \"Public address\" thing whose Settings list the allowed names.",
+        "zh": "让位于反向代理或隧道后的 Pi 接受公网 `Host` 名（Pi 的 HTTP 服务默认拒绝未知 Host）。在 Pi 上创建一个 \"Public address\" thing，在 Settings 里维护允许的域名。"
+      },
+      "install": "pi-roam plugin install /path/to/pi-public-address",
+      "installLabel": {
+        "en": "Install from a local checkout",
+        "zh": "从本地目录安装"
+      }
+    },
+    {
+      "name": "pi-roam-zh-plugin",
+      "category": "localization",
+      "url": "https://github.com/Howryann/pi-roam-zh-plugin",
+      "author": "Howryann",
+      "authorUrl": "https://github.com/Howryann",
+      "description": {
+        "en": "Simplified Chinese (`zh-Hans`) UI translation for all built-in plugins (~3,300 keys + 43 manifests).",
+        "zh": "全部内置插件的简体中文（`zh-Hans`）界面翻译（约 3,300 个 key + 43 个 manifest）。"
+      },
+      "install": "pi-roam plugin install npm:pi-roam-zh-plugin"
+    },
+    {
+      "name": "pi-gamelab",
+      "category": "fun-experiments",
+      "url": "https://github.com/badlogic/pi-gamelab",
+      "author": "badlogic",
+      "authorUrl": "https://github.com/badlogic",
+      "authorNote": {
+        "en": "Pi author",
+        "zh": "Pi 作者"
+      },
+      "description": {
+        "en": "\"Leo's game lab\": a workspace kind with a robot face and voice loop that makes and opens self-contained HTML5 games, with a kid-safety instructions starter and a speech service thing. Source only; no public release.",
+        "zh": "\"Leo's game lab\"：一个 workspace kind，带机器人脸和语音循环，用来生成并打开自包含的 HTML5 游戏，附带儿童安全提示词 starter 和语音服务 thing。仅源码，无公开发布。"
+      },
+      "install": null
+    },
+    {
+      "name": "pi-roam-odin",
+      "category": "fun-experiments",
+      "url": "https://github.com/ClickPM/pi-roam-odin",
+      "author": "ClickPM",
+      "authorUrl": "https://github.com/ClickPM",
+      "description": {
+        "en": "Experimental zero-fork native UI for Pi Roam: Odin + WebGPU rendering inside the official macOS SwiftUI and Windows WinUI 3 shells, with instant switching to the classic WebView. Not a standard plugin; a shell/UI replacement.",
+        "zh": "零分叉实验性原生 UI：在官方 macOS SwiftUI 和 Windows WinUI 3 外壳里用 Odin + WebGPU 渲染，可瞬时切回经典 WebView。它不是标准插件，而是外壳/UI 替换。"
+      },
+      "install": null
+    },
+    {
+      "name": "sudoish.themes",
+      "category": "fun-experiments",
+      "url": "https://github.com/sudoish/pi-themes",
+      "author": "sudoish",
+      "authorUrl": "https://github.com/sudoish",
+      "description": {
+        "en": "Four dark themes in Pi's own Theme list, in the settings and the command menu: Babi (pink and mint on near-black), Gruvbox Dark, Dracula and One Dark. It replaces the settings' choice rows to add them. Tested on Pi Roam 1.10 and 1.11; no npm release.",
+        "zh": "在 Pi 自带的主题列表（设置和命令菜单）中加入四款深色主题：Babi（近黑底色配粉色与薄荷绿）、Gruvbox Dark、Dracula 和 One Dark。为此它会替换设置中的选项行。已在 Pi Roam 1.10 和 1.11 上测试；暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/sudoish/pi-themes"
+    }
+  ]
+}

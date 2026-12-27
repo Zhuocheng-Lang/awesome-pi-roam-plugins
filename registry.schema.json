@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Zhuocheng-Lang/awesome-pi-roam-plugins/main/registry.schema.json",
+  "title": "Awesome Pi Roam Plugins registry",
+  "description": "Single source of truth for the Pi Roam community plugin list. README.md and README.zh-CN.md tables are generated from this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "categories", "plugins"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "./registry.schema.json"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/category"
+      }
+    },
+    "plugins": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/plugin"
+      }
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "$ref": "#/$defs/localizedText"
+        }
+      }
+    },
+    "plugin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "category", "url", "author", "authorUrl", "description", "install"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authorUrl": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "authorNote": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "install": {
+          "type": ["string", "null"],
+          "pattern": "^pi-roam plugin install \\S"
+        },
+        "installLabel": {
+          "$ref": "#/$defs/localizedText"
+        }
+      }
+    }
+  }
+}

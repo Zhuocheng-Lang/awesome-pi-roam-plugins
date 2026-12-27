@@ -1,6 +1,22 @@
 # Contributing
 
-Thanks for helping track the Pi Roam plugin ecosystem. Open a pull request that adds one plugin, or an issue if you would rather suggest it.
+Thanks for helping track the Pi Roam plugin ecosystem. Open a pull request that adds or updates an entry in `registry.json`, or an issue if you would rather suggest it.
+
+## Single source of truth (`registry.json`)
+
+[`registry.json`](./registry.json) is the **single source of truth** for plugin entries and categories.
+
+- **Do not edit the Community Plugins tables** (or the Community Plugins sub-items in **Contents**) in `README.md` or `README.zh-CN.md` by hand. They are generated from `registry.json` and CI rejects out-of-sync changes.
+- Only edit non-plugin sections (Official Resources, Plugin Collections, Not Pi Roam Plugins, intro text) directly in both READMEs.
+- Schema and consumers: `registry.json` follows `registry.schema.json` (JSON Schema draft 2020-12, `"schemaVersion": 1`). Websites, bots, and MCP servers can read the published JSON directly at <https://raw.githubusercontent.com/Zhuocheng-Lang/awesome-pi-roam-plugins/main/registry.json>.
+
+Tooling uses only built-in Node.js APIs (**Node.js 20+**, zero dependencies — `npm install` is not needed):
+
+```sh
+npm run sync    # validate registry.json, sort/format it, and regenerate both READMEs
+npm run check   # verify registry.json and both READMEs are in sync (what CI runs)
+npm test        # run unit tests
+```
 
 ## What belongs here
 
@@ -11,20 +27,58 @@ A repository belongs in the list when it:
 3. Has a README saying what it does, how to install it (`npm:` / `git:` / folder), and which Pi Roam version it was built against.
 4. Is not a copy of a built-in plugin without changes, and is not a private or empty repository.
 
-UI shell replacements and other non-plugin experiments can go under **Fun & Experiments** if their README clearly says what they replace.
+UI shell replacements and other non-plugin experiments can go under **Fun & Experiments** (`fun-experiments`) if their README clearly says what they replace.
 
-## Formatting
+## Adding or updating a plugin
 
-Add an entry to the matching section of both `README.md` and `README.zh-CN.md`, keeping the tables in alphabetical order within a section:
+1. Open `registry.json` and add or edit an object in the `plugins` array.
+2. Provide **both** `description.en` and `description.zh`. If you are not a Chinese speaker, a machine translation is acceptable — mention it in your PR so reviewers can polish it.
+3. Run `npm run sync` and commit the updated `registry.json`, `README.md`, and `README.zh-CN.md`.
 
-```markdown
-| [name](https://github.com/owner/repo) | [owner](https://github.com/owner) | One or two sentences: what it adds, where it runs, install command if it is not obvious. |
+You do not need to place the object at a specific position or match field order manually: `npm run sync` orders `plugins` by category order (as listed in `categories`) and then by case-insensitive `name` within each category, and formats the JSON canonically.
+
+Example entry (add inside `plugins`, not at the top level):
+
+```json
+{
+  "name": "pi-roam-example",
+  "category": "developer-tools-integrations",
+  "url": "https://github.com/octocat/pi-roam-example",
+  "author": "octocat",
+  "authorUrl": "https://github.com/octocat",
+  "description": {
+    "en": "Shows an example pane in coding sessions. Built against Pi Roam 1.11.0. No npm release.",
+    "zh": "在 coding 会话中显示一个示例面板。基于 Pi Roam 1.11.0 构建，暂无 npm 发布。"
+  },
+  "install": "pi-roam plugin install git:github.com/octocat/pi-roam-example"
+}
 ```
 
-- Use the plugin or package name as the entry name, not a marketing tagline.
-- Say **No npm release** or **source only** when there is no published install path yet.
+### Plugin fields
+
+| Field | Required | Rule |
+| --- | --- | --- |
+| `name` | Yes | Plugin or package name, not a marketing tagline. Unique (case-insensitive). |
+| `category` | Yes | One of the `categories[].id` values defined in `registry.json`. |
+| `url` | Yes | `https://` URL of the plugin repository or monorepo subfolder. Unique across entries. |
+| `author` | Yes | Author handle or name (used as the link text). |
+| `authorUrl` | Yes | `https://` URL of the author's profile. |
+| `authorNote` | No | `{ "en", "zh" }` note shown in parentheses after the author, e.g. `{ "en": "Pi author", "zh": "Pi 作者" }`. |
+| `description` | Yes | `{ "en", "zh" }` factual sentences: what it adds, where it runs, Pi Roam version when stated, release status. End with sentence punctuation (`.` or `。`). **Never** put the install command here. |
+| `install` | Yes | Full `pi-roam plugin install ...` command, or `null` if there is no public install command yet. |
+| `installLabel` | No | `{ "en", "zh" }` override for the `Install` / `安装` label (e.g. `{ "en": "Install from a local checkout", "zh": "从本地目录安装" }`). Requires a non-null `install`. |
+
+Formatting rules enforced by validation:
+
+- Say **No npm release** / **source only** (and **暂无 npm 发布** / **仅源码**) in `description` when there is no published npm package, and set `install: null` when no working command exists.
 - Keep descriptions factual; note the Pi Roam version when the author states one.
+- No raw `|` or line breaks inside field values (they render inside Markdown table cells).
+- Unknown extra fields are rejected so typos are caught early.
+
+## Editing categories
+
+`categories` in `registry.json` defines category ids, bilingual titles, and display order. If you add or rename a category, update its `id` and `{ "en", "zh" }` names and run `npm run sync`; both Contents lists and section headings update automatically.
 
 ## Status
 
-The Pi Roam plugin API is still pre-release. If you find an entry that no longer loads or has moved, open an issue or a PR removing it.
+The Pi Roam plugin API is still pre-release. If you find an entry that no longer loads or has moved, open an issue or a PR updating or removing it in `registry.json` (and running `npm run sync`).
