@@ -2,9 +2,7 @@
 
 [English](./README.md) | [中文](./README.zh-CN.md)
 
-A curated list of community plugins for **Pi Roam**, Earendil's experimental agentic platform (`apps/roam` in [earendil-works/pi](https://github.com/earendil-works/pi)). Pi Roam runs one Pi per person: a server on your machine, one worker per session, a browser UI, and plugins for everything else.
-
-> **Status: pre-release.** `@earendil-works/pi-roam` is published on npm (latest 1.11.0, 2026-12-21), but most plugins were written in December 2026 against Pi Roam 1.10.0 or 1.11.0, and the plugin API can break between builds. Treat every entry as experimental.
+A curated list of community plugins for **Pi Roam**, Earendil's agentic platform (`apps/roam` in [earendil-works/pi](https://github.com/earendil-works/pi)). Pi Roam runs one Pi per person: a server on your machine, one worker per session, a browser UI, and plugins for everything else.
 
 A Pi Roam plugin is a repository or folder with `plugin.json` + `plugin.ts` (plus `server.ts`, `worker.ts`, `web.tsx` facets as needed) that imports only from `@earendil-works/pi-roam/v1*`. Pi **coding agent** extensions (`pi.extensions` / `ExtensionAPI`) are a different system and do not load in Pi Roam.
 

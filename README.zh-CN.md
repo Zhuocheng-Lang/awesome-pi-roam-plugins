@@ -2,9 +2,7 @@
 
 [English](./README.md) | 中文
 
-社区维护的 **Pi Roam** 插件精选列表。Pi Roam 是 Earendil 的实验性 agentic 平台（位于 [earendil-works/pi](https://github.com/earendil-works/pi) 的 `apps/roam`）：每个人在自己的机器上跑一个 Pi 服务，每个会话一个 worker，浏览器界面，其余一切皆插件。
-
-> **状态：pre-release。** `@earendil-works/pi-roam` 已发布到 npm（最新 1.11.0，2026-12-21），但绝大多数插件是 2026 年 12 月基于 Pi Roam 1.10.0 或 1.11.0 写的，插件 API 可能随构建变化。请把所有条目当作实验性内容。
+社区维护的 **Pi Roam** 插件精选列表。Pi Roam 是 Earendil 的 agentic 平台（位于 [earendil-works/pi](https://github.com/earendil-works/pi) 的 `apps/roam`）：每个人在自己的机器上跑一个 Pi 服务，每个会话一个 worker，浏览器界面，其余一切皆插件。
 
 Pi Roam 插件是一个带 `plugin.json` + `plugin.ts` 的仓库或目录（按需再加 `server.ts`、`worker.ts`、`web.tsx` facet），只能从 `@earendil-works/pi-roam/v1*` 导入 API。Pi **coding agent** 的扩展（`pi.extensions` / `ExtensionAPI`）是另一套系统，不能装进 Pi Roam。
 

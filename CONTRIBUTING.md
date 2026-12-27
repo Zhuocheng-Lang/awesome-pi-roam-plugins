@@ -78,7 +78,3 @@ Formatting rules enforced by validation:
 ## Editing categories
 
 `categories` in `registry.json` defines category ids, bilingual titles, and display order. If you add or rename a category, update its `id` and `{ "en", "zh" }` names and run `npm run sync`; both Contents lists and section headings update automatically.
-
-## Status
-
-The Pi Roam plugin API is still pre-release. If you find an entry that no longer loads or has moved, open an issue or a PR updating or removing it in `registry.json` (and running `npm run sync`).
