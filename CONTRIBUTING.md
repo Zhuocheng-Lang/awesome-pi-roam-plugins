@@ -6,7 +6,7 @@ Thanks for helping track the Pi Roam plugin ecosystem. Open a pull request that 
 
 [`registry.json`](./registry.json) is the **single source of truth** for plugin entries and categories.
 
-- **Do not edit the Community Plugins tables** (or the Community Plugins sub-items in **Contents**) in `README.md` or `README.zh-CN.md` by hand. They are generated from `registry.json` and CI rejects out-of-sync changes.
+- **Do not edit the Community Plugins lists** (or the Community Plugins sub-items in **Contents**) in `README.md` or `README.zh-CN.md` by hand. They are generated from `registry.json` and CI rejects out-of-sync changes.
 - Only edit non-plugin sections (Official Resources, Plugin Collections, Not Pi Roam Plugins, intro text) directly in both READMEs. Keep bullet items in ` - ` (ASCII hyphen, not em/en dash) format with no repeated link targets so `awesome-lint` stays green.
 - Schema and consumers: `registry.json` follows `registry.schema.json` (JSON Schema draft 2020-12, `"schemaVersion": 1`). Websites, bots, and MCP servers can read the published JSON directly at <https://raw.githubusercontent.com/Zhuocheng-Lang/awesome-pi-roam-plugins/main/registry.json>.
 
@@ -62,10 +62,11 @@ Example entry (add inside `plugins`, not at the top level):
 | `name` | Yes | Plugin or package name, not a marketing tagline. Unique (case-insensitive). |
 | `category` | Yes | One of the `categories[].id` values defined in `registry.json`. |
 | `url` | Yes | `https://` URL of the plugin repository or monorepo subfolder. Unique across entries. |
-| `author` | Yes | Author handle or name (shown as plain text in the Author column to avoid repeated profile links). |
+| `author` | Yes | Author handle or name (shown as plain text to avoid repeated profile links). |
 | `authorUrl` | Yes | `https://` URL of the author's profile. |
 | `authorNote` | No | `{ "en", "zh" }` note shown in parentheses after the author, e.g. `{ "en": "Pi author", "zh": "Pi 作者" }`. |
 | `description` | Yes | `{ "en", "zh" }` factual sentences: what it adds, where it runs, Pi Roam version when stated, release status. End with sentence punctuation (`.` or `。`). **Never** put the install command here. |
+| `status` | No | Lifecycle status: `active` (default, listed in READMEs) or `archived` (kept in `registry.json` for tooling, but hidden from README lists and category headings). |
 | `install` | Yes | Full `pi-roam plugin install ...` command, or `null` if there is no public install command yet. |
 | `installLabel` | No | `{ "en", "zh" }` override for the `Install` / `安装` label (e.g. `{ "en": "Install from a local checkout", "zh": "从本地目录安装" }`). Requires a non-null `install`. |
 
@@ -73,7 +74,8 @@ Formatting rules enforced by validation:
 
 - Say **No npm release** / **source only** (and **暂无 npm 发布** / **仅源码**) in `description` when there is no published npm package, and set `install: null` when no working command exists.
 - Keep descriptions factual; note the Pi Roam version when the author states one.
-- No raw `|` or line breaks inside field values (they render inside Markdown table cells).
+- No raw `|` or line breaks inside field values (to keep list-item formatting clean).
+- Start English descriptions with an uppercase word (or a quote) and keep bullet separators as ` - ` so `awesome-lint` passes.
 - Unknown extra fields are rejected so typos are caught early.
 
 ## Editing categories

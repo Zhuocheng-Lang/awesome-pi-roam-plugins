@@ -11,7 +11,8 @@ export const LOCALES = ['en', 'zh'];
 
 export const CATEGORY_REQUIRED_FIELDS = ['id', 'name'];
 export const PLUGIN_REQUIRED_FIELDS = ['name', 'category', 'url', 'author', 'authorUrl', 'description', 'install'];
-export const PLUGIN_OPTIONAL_FIELDS = ['authorNote', 'installLabel'];
+export const PLUGIN_STATUSES = ['active', 'archived'];
+export const PLUGIN_OPTIONAL_FIELDS = ['authorNote', 'installLabel', 'status'];
 
 const TOP_LEVEL_ALLOWED_FIELDS = ['$schema', 'schemaVersion', 'categories', 'plugins'];
 const LOCALIZED_ALLOWED_FIELDS = ['en', 'zh'];
@@ -25,7 +26,7 @@ export const LOCALE_CONFIG = {
     contentsHeading: '## Contents',
     communityTocSuffix: '](#community-plugins)',
     communityHeading: '## Community Plugins',
-    tableHeader: '| Plugin | Author | What it does |',
+    authorLabel: 'Author',
     defaultInstallLabel: 'Install',
   },
   zh: {
@@ -33,7 +34,7 @@ export const LOCALE_CONFIG = {
     contentsHeading: '## 目录',
     communityTocSuffix: '](#社区插件)',
     communityHeading: '## 社区插件',
-    tableHeader: '| 插件 | 作者 | 作用 |',
+    authorLabel: '作者',
     defaultInstallLabel: '安装',
   },
 };
@@ -62,7 +63,7 @@ function checkLocalizedText(value, where, errors, { allowMarkupChars = false } =
       continue;
     }
     if (text !== text.trim()) errors.push(`${field} must not have leading or trailing whitespace`);
-    if (/[|\r\n]/.test(text)) errors.push(`${field} must not contain "|" or line breaks (it renders inside a Markdown table)`);
+    if (/[|\r\n]/.test(text)) errors.push(`${field} must not contain "|" or line breaks`);
     if (!allowMarkupChars && /[\[\]]/.test(text)) errors.push(`${field} must not contain "[" or "]"`);
   }
 }
@@ -162,6 +163,10 @@ export function validateRegistry(registry) {
 
       if (typeof plugin.category !== 'string' || !categoryIds.has(plugin.category)) {
         errors.push(`${where}.category must be one of the category ids (${[...categoryIds].join(', ')})`);
+      }
+
+      if ('status' in plugin && (typeof plugin.status !== 'string' || !PLUGIN_STATUSES.includes(plugin.status))) {
+        errors.push(`${where}.status must be one of: ${PLUGIN_STATUSES.join(', ')}`);
       }
 
       checkHttpsUrl(plugin.url, `${where}.url`, errors);
@@ -270,6 +275,7 @@ function canonicalPlugin(plugin) {
   const out = {
     name: plugin.name,
     category: plugin.category,
+    ...(plugin.status && plugin.status !== 'active' ? { status: plugin.status } : {}),
     url: plugin.url,
     author: plugin.author,
     authorUrl: plugin.authorUrl,
@@ -298,56 +304,47 @@ export function formatRegistryJson(registry) {
   return `${JSON.stringify(canonicalizeRegistry(registry), null, 2)}\n`;
 }
 
-function nonEmptyCategories(registry) {
-  return registry.categories.filter(category => registry.plugins.some(plugin => plugin.category === category.id));
+function isActivePlugin(plugin) {
+  return (plugin.status ?? 'active') === 'active';
 }
 
-export function renderPluginRow(plugin, locale) {
+function nonEmptyCategories(registry) {
+  return registry.categories.filter(category => registry.plugins.some(plugin => plugin.category === category.id && isActivePlugin(plugin)));
+}
+
+export function renderPluginItem(plugin, locale) {
   const cfg = LOCALE_CONFIG[locale];
   if (!cfg) throw new Error(`Unsupported locale: ${locale}`);
 
-  const authorText = plugin.author;
-  const authorCell = plugin.authorNote
-    ? (locale === 'zh' ? `${authorText}（${plugin.authorNote.zh}）` : `${authorText} (${plugin.authorNote.en})`)
-    : authorText;
+  const authorText = plugin.authorNote
+    ? (locale === 'zh' ? `${plugin.author}（${plugin.authorNote.zh}）` : `${plugin.author} (${plugin.authorNote.en})`)
+    : plugin.author;
 
-  let what = plugin.description[locale];
-  if (plugin.install !== null) {
-    const label = plugin.installLabel ? plugin.installLabel[locale] : cfg.defaultInstallLabel;
-    what = locale === 'zh'
-      ? `${what}${label}：\`${plugin.install}\``
-      : `${what} ${label}: \`${plugin.install}\``;
+  if (locale === 'zh') {
+    let tail = `${cfg.authorLabel}：${authorText}`;
+    if (plugin.install !== null) {
+      const label = plugin.installLabel ? plugin.installLabel.zh : cfg.defaultInstallLabel;
+      tail += `。${label}：\`${plugin.install}\``;
+    }
+    return `- [${plugin.name}](${plugin.url}) - ${plugin.description.zh}${tail}。`;
   }
 
-  return `| [${plugin.name}](${plugin.url}) | ${authorCell} | ${what} |`;
-}
-
-function splitTableCells(line) {
-  return line.split('|').slice(1, -1).map(cell => cell.trim());
-}
-
-function renderAlignedTable(headerLine, bodyLines) {
-  const header = splitTableCells(headerLine);
-  const rows = bodyLines.map(splitTableCells);
-  const columns = header.length;
-  const widths = Array.from({ length: columns }, (_, col) =>
-    Math.max(3, ...[header, ...rows].map(row => (row[col] ?? '').length)),
-  );
-  const formatRow = cells => `| ${cells.map((cell, col) => (cell ?? '').padEnd(widths[col])).join(' | ')} |`;
-  const separator = `| ${widths.map(width => '-'.repeat(width)).join(' | ')} |`;
-  return [formatRow(header), separator, ...rows.map(formatRow)];
+  let tail = `${cfg.authorLabel}: ${authorText}.`;
+  if (plugin.install !== null) {
+    const label = plugin.installLabel ? plugin.installLabel.en : cfg.defaultInstallLabel;
+    tail += ` ${label}: \`${plugin.install}\`.`;
+  }
+  return `- [${plugin.name}](${plugin.url}) - ${plugin.description.en} ${tail}`;
 }
 
 export function renderCommunitySections(registry, locale) {
-  const cfg = LOCALE_CONFIG[locale];
   const lines = [];
   for (const category of nonEmptyCategories(registry)) {
     if (lines.length > 0) lines.push('');
     lines.push(`### ${category.name[locale]}`, '');
-    const body = registry.plugins
-      .filter(item => item.category === category.id)
-      .map(plugin => renderPluginRow(plugin, locale));
-    lines.push(...renderAlignedTable(cfg.tableHeader, body));
+    for (const plugin of registry.plugins.filter(item => item.category === category.id && isActivePlugin(item))) {
+      lines.push(renderPluginItem(plugin, locale));
+    }
   }
   return lines;
 }
@@ -419,7 +416,7 @@ export function renderReadme(markdown, registry, locale) {
 
 /**
  * Validates registry.json, normalizes its formatting/sort order, and regenerates
- * the Contents category links and Community Plugins tables in both READMEs.
+ * the Contents category links and Community Plugins lists in both READMEs.
  *
  * With check: true, writes nothing and throws if any of the three files would change.
  */

@@ -190,6 +190,7 @@
     {
       "name": "pi-public-address",
       "category": "networking-hosting",
+      "status": "archived",
       "url": "https://github.com/badlogic/pi-public-address",
       "author": "badlogic",
       "authorUrl": "https://github.com/badlogic",

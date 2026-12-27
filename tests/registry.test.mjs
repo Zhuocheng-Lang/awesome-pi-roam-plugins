@@ -15,7 +15,7 @@ import {
   PLUGIN_REQUIRED_FIELDS,
   formatRegistryJson,
   githubAnchor,
-  renderPluginRow,
+  renderPluginItem,
   sortPlugins,
   syncRepository,
   validateRegistry,
@@ -57,6 +57,9 @@ function checkJsonSchema(value, subSchema, rootSchema = schema, at = '$') {
   const errors = [];
   if ('const' in subSchema && JSON.stringify(value) !== JSON.stringify(subSchema.const)) {
     errors.push(`${at}: expected const ${JSON.stringify(subSchema.const)}`);
+  }
+  if (Array.isArray(subSchema.enum) && !subSchema.enum.includes(value)) {
+    errors.push(`${at}: expected one of enum ${JSON.stringify(subSchema.enum)}`);
   }
 
   if (subSchema.type) {
@@ -150,6 +153,7 @@ test('structural invalid shapes fail both registry.schema.json and validateRegis
     ['plugin non-https url', r => { r.plugins[0].url = 'http://github.com/example/repo'; }],
     ['plugin typo field', r => { r.plugins[0].descriptoin = { en: 'a', zh: 'b' }; }],
     ['authorNote missing zh', r => { r.plugins[0].authorNote = { en: 'Pi author' }; }],
+    ['plugin invalid status', r => { r.plugins[0].status = 'removed'; }],
     ['empty description string', r => { r.plugins[0].description.en = ''; }],
   ];
 
@@ -161,7 +165,7 @@ test('structural invalid shapes fail both registry.schema.json and validateRegis
   }
 });
 
-test('semantic validation rejects duplicates, broken tables, and embedded install commands', () => {
+test('semantic validation rejects duplicates, broken Markdown fields, and embedded install commands', () => {
   const base = loadRepoRegistry();
   const withPlugin = mutate => {
     const candidate = clone(base);
@@ -223,7 +227,7 @@ test('githubAnchor reproduces the existing GitHub heading anchors', () => {
   for (const [heading, anchor] of expected) assert.equal(githubAnchor(heading), anchor);
 });
 
-test('renderPluginRow renders notes, default labels, custom labels, and null install', () => {
+test('renderPluginItem renders classic list items with notes, labels, and install commands', () => {
   const plugin = {
     name: 'pi-roam-demo',
     url: 'https://github.com/octocat/pi-roam-demo',
@@ -235,23 +239,24 @@ test('renderPluginRow renders notes, default labels, custom labels, and null ins
   };
 
   assert.equal(
-    renderPluginRow(plugin, 'en'),
-    '| [pi-roam-demo](https://github.com/octocat/pi-roam-demo) | octocat (Pi author) | Does things. No npm release. Install: `pi-roam plugin install git:github.com/octocat/pi-roam-demo` |',
+    renderPluginItem(plugin, 'en'),
+    '- [pi-roam-demo](https://github.com/octocat/pi-roam-demo) - Does things. No npm release. Author: octocat (Pi author). Install: `pi-roam plugin install git:github.com/octocat/pi-roam-demo`.',
   );
   assert.equal(
-    renderPluginRow(plugin, 'zh'),
-    '| [pi-roam-demo](https://github.com/octocat/pi-roam-demo) | octocat（Pi 作者） | 做演示。暂无 npm 发布。安装：`pi-roam plugin install git:github.com/octocat/pi-roam-demo` |',
+    renderPluginItem(plugin, 'zh'),
+    '- [pi-roam-demo](https://github.com/octocat/pi-roam-demo) - 做演示。暂无 npm 发布。作者：octocat（Pi 作者）。安装：`pi-roam plugin install git:github.com/octocat/pi-roam-demo`。',
   );
 
   const custom = { ...plugin, installLabel: { en: 'Install from a local checkout', zh: '从本地目录安装' } };
-  assert.ok(renderPluginRow(custom, 'en').endsWith('Install from a local checkout: `pi-roam plugin install git:github.com/octocat/pi-roam-demo` |'));
-  assert.ok(renderPluginRow(custom, 'zh').endsWith('从本地目录安装：`pi-roam plugin install git:github.com/octocat/pi-roam-demo` |'));
+  assert.ok(renderPluginItem(custom, 'en').endsWith('Install from a local checkout: `pi-roam plugin install git:github.com/octocat/pi-roam-demo`.'));
+  assert.ok(renderPluginItem(custom, 'zh').endsWith('从本地目录安装：`pi-roam plugin install git:github.com/octocat/pi-roam-demo`。'));
 
-  const noInstall = { ...plugin, authorNote: undefined, install: null };
+  const noInstall = { ...plugin };
   delete noInstall.authorNote;
+  noInstall.install = null;
   assert.equal(
-    renderPluginRow(noInstall, 'en'),
-    '| [pi-roam-demo](https://github.com/octocat/pi-roam-demo) | octocat | Does things. No npm release. |',
+    renderPluginItem(noInstall, 'en'),
+    '- [pi-roam-demo](https://github.com/octocat/pi-roam-demo) - Does things. No npm release. Author: octocat.',
   );
 });
 
@@ -309,18 +314,9 @@ test('npm run sync canonicalizes unsorted registry.json and regenerates both REA
 
   const afterEn = fs.readFileSync(path.join(dir, 'README.md'), 'utf8');
   const afterZh = fs.readFileSync(path.join(dir, 'README.zh-CN.md'), 'utf8');
-  const parseRowCells = line => line.split('|').slice(1, -1).map(cell => cell.trim());
-  const findRow = (text, name) => text.split('\n').find(line => line.startsWith(`| [${name}](`));
-  assert.deepEqual(parseRowCells(findRow(afterEn, 'aaa-demo')), [
-    '[aaa-demo](https://github.com/octocat/aaa-demo)',
-    'octocat',
-    'A brand-new test plugin.',
-  ]);
-  assert.deepEqual(parseRowCells(findRow(afterZh, 'aaa-demo')), [
-    '[aaa-demo](https://github.com/octocat/aaa-demo)',
-    'octocat',
-    '一个新的测试插件。',
-  ]);
+  const findItem = (text, name) => text.split('\n').find(line => line.startsWith(`- [${name}](`));
+  assert.equal(findItem(afterEn, 'aaa-demo'), '- [aaa-demo](https://github.com/octocat/aaa-demo) - A brand-new test plugin. Author: octocat.');
+  assert.equal(findItem(afterZh, 'aaa-demo'), '- [aaa-demo](https://github.com/octocat/aaa-demo) - 一个新的测试插件。作者：octocat。');
   assert.ok(afterEn.indexOf('[aaa-demo]') < afterEn.indexOf('[pi-roam-approvals]'));
   assert.ok(afterEn.includes(customLine), 'hand-written prose outside markers must be preserved');
   assert.ok(!afterEn.includes('    "description"'));
@@ -337,10 +333,10 @@ test('npm run sync canonicalizes unsorted registry.json and regenerates both REA
   assert.equal(stripGenerated(afterZh), stripGenerated(beforeZh));
 });
 
-test('check mode rejects hand-edited README tables, stale TOC links, and non-canonical registry.json without writing', t => {
+test('check mode rejects hand-edited README lists, stale TOC links, and non-canonical registry.json without writing', t => {
   const dir = makeTempRepo(t);
 
-  // 1. Direct table edit in README.md
+  // 1. Direct list item edit in README.md
   fs.writeFileSync(
     path.join(dir, 'README.md'),
     fs.readFileSync(path.join(dir, 'README.md'), 'utf8').replace('Bash rules', 'Tampered rules'),
@@ -417,39 +413,39 @@ test('CLI entry point supports --check and rejects unknown flags', () => {
   );
 });
 
-test('both READMEs render exactly one table row per plugin with matching URLs and install commands', () => {
+test('both READMEs render one list item per active plugin and keep archived entries only in registry.json', () => {
   const registry = loadRepoRegistry();
-  const rowsByLocale = {};
-  for (const locale of LOCALES) {
-    const file = locale === 'en' ? 'README.md' : 'README.zh-CN.md';
-    const readme = fs.readFileSync(path.join(repoRoot, file), 'utf8');
-    const block = readme.slice(readme.indexOf(PLUGINS_START), readme.indexOf(PLUGINS_END));
-    const pluginRows = block.split('\n').filter(line => line.startsWith('| ['));
-    assert.equal(pluginRows.length, registry.plugins.length, `${locale} should have ${registry.plugins.length} plugin rows`);
-    rowsByLocale[locale] = pluginRows;
-  }
-  registry.plugins.forEach((plugin, index) => {
-    for (const locale of LOCALES) {
-      const cells = rowsByLocale[locale][index].split('|').slice(1, -1).map(cell => cell.trim());
-      assert.equal(cells[0], `[${plugin.name}](${plugin.url})`, `${plugin.name} row ${index} in ${locale}`);
-      assert.equal(cells.length, 3, `${plugin.name} cell count in ${locale}`);
-      if (plugin.install !== null) {
-        assert.ok(cells[2].endsWith(`\`${plugin.install}\``), `install command in ${locale} for ${plugin.name}`);
-      }
-    }
-  });
+  const activePlugins = registry.plugins.filter(p => (p.status ?? 'active') === 'active');
+  const archivedPlugins = registry.plugins.filter(p => p.status === 'archived');
+  assert.ok(activePlugins.length > 0);
+  assert.ok(archivedPlugins.some(p => p.name === 'pi-public-address'), 'pi-public-address is kept in registry.json with status archived');
 
-  // Every table in the generated block must have pipes aligned at identical columns (awesome-lint table-pipe-alignment).
   for (const locale of LOCALES) {
     const file = locale === 'en' ? 'README.md' : 'README.zh-CN.md';
     const readme = fs.readFileSync(path.join(repoRoot, file), 'utf8');
     const block = readme.slice(readme.indexOf(PLUGINS_START), readme.indexOf(PLUGINS_END));
-    const tables = block.split(/\n\n+/).filter(chunk => chunk.startsWith('|'));
-    assert.ok(tables.length > 0);
-    for (const table of tables) {
-      const lines = table.split('\n');
-      const pipeCols = lines.map(line => [...line].map((ch, i) => (ch === '|' ? i : -1)).filter(i => i >= 0));
-      for (const cols of pipeCols) assert.deepEqual(cols, pipeCols[0], `${locale} table pipes must align: ${table.slice(0, 120)}`);
+    const itemLines = block.split('\n').filter(line => line.startsWith('- ['));
+    assert.equal(itemLines.length, activePlugins.length, `${locale} should list ${activePlugins.length} active plugins`);
+
+    activePlugins.forEach((plugin, index) => {
+      assert.ok(itemLines[index].startsWith(`- [${plugin.name}](${plugin.url}) - `), `${plugin.name} item ${index} in ${locale}`);
+      if (plugin.install !== null) {
+        assert.ok(itemLines[index].endsWith(`\`${plugin.install}\`${locale === 'en' ? '.' : '。'}`), `install command in ${locale} for ${plugin.name}`);
+      }
+    });
+
+    for (const archived of archivedPlugins) {
+      assert.ok(!block.includes(archived.url), `archived ${archived.name} url must not be in ${locale} list block`);
+    }
+
+    const activeCategoryIds = new Set(activePlugins.map(p => p.category));
+    for (const category of registry.categories) {
+      const heading = `### ${category.name[locale]}`;
+      if (activeCategoryIds.has(category.id)) {
+        assert.ok(readme.includes(`${heading}\n`), `active category heading ${heading}`);
+      } else {
+        assert.ok(!readme.includes(heading), `empty active category heading ${heading} must not render`);
+      }
     }
   }
 });
