@@ -171,6 +171,18 @@
       "install": "pi-roam plugin install git:github.com/mikeyobrien/pi-token-gauge"
     },
     {
+      "name": "session.side-chat",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/kanker2/pi-roam-side-chat",
+      "author": "kanker2",
+      "authorUrl": "https://github.com/kanker2",
+      "description": {
+        "en": "Side questions in a floating window over the chat, with saved side chats, a model and thinking picker, and the running tool calls as context. Derived from narumiruna's Side Chat. Requires Pi Roam 1.10 or later. No npm release.",
+        "zh": "在对话上方的浮动窗口中提出临时会话，可选择模型和思考等级，并以正在运行的工具调用作为上下文。基于 narumiruna 的 Side Chat。需要 Pi Roam 1.10 或更高版本。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/kanker2/pi-roam-side-chat"
+    },
+    {
       "name": "sudoish.ask",
       "category": "developer-tools-integrations",
       "url": "https://github.com/sudoish/pi-ask",
