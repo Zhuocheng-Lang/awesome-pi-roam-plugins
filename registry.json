@@ -189,8 +189,8 @@
       "author": "kanker2",
       "authorUrl": "https://github.com/kanker2",
       "description": {
-        "en": "Browse, label and branch a session with /tree: a chat outline, a full tree with one column per branch, and filters for messages, labels and branch tips. Can bring a summary and the last answer verbatim to the new branch; summaries use the session's model and may incur charges. Fork of Alexander01998's Session tree with a different panel. Requires Pi Roam 1.10 or later. No npm release.",
-        "zh": "用 /tree 浏览会话、添加标签并创建分支：提供对话大纲、每个分支各占一列的完整树，以及按消息、标签和分支末端筛选。可将摘要和最后一条回答原文带到新分支；生成摘要会使用会话的模型，可能产生费用。基于 Alexander01998 的 Session tree 的 fork，面板不同。需要 Pi Roam 1.10 或更高版本。暂无 npm 发布。"
+        "en": "Browse, label and branch a session with /tree: a chat outline, a full tree with each branch next to the entry it leaves, and filters for messages, labels and branch tips. Continue from any entry, or open it as a new session with its own copy of the folder. Can summarize the branch you leave; summaries use the session's model and may incur charges. Fork of Alexander01998's Session tree, with the tree layout and entry menu of PedroKlein's tree. Requires Pi Roam 1.10 or later. No npm release.",
+        "zh": "用 /tree 浏览会话、添加标签并创建分支：提供对话大纲、每个分支紧随其分叉条目的完整树，以及按消息、标签和分支末端筛选。可从任意条目继续，或将其作为新会话打开，并附带该文件夹的独立副本。可为离开的分支生成摘要；生成摘要会使用会话的模型，可能产生费用。基于 Alexander01998 的 Session tree 的 fork，树形布局和条目菜单来自 PedroKlein 的 tree。需要 Pi Roam 1.10 或更高版本。暂无 npm 发布。"
       },
       "install": "pi-roam plugin install git:github.com/kanker2/pi-roam-session-navigation"
     },
