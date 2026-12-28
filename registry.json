@@ -183,6 +183,18 @@
       "install": "pi-roam plugin install git:github.com/kanker2/pi-roam-side-chat"
     },
     {
+      "name": "session.tags",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/kanker2/pi-roam-session-tags",
+      "author": "kanker2",
+      "authorUrl": "https://github.com/kanker2",
+      "description": {
+        "en": "Colour tags on sessions, shared by everyone who can open the session. Tagged sessions are grouped by colour in the Coding sidebar. Requires Pi Roam 1.10 or later. No npm release.",
+        "zh": "为会话添加颜色标签，所有能打开该会话的人都能看到相同的标签。带标签的会话会在 Coding 侧边栏中按颜色分组。需要 Pi Roam 1.10 或更高版本。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/kanker2/pi-roam-session-tags"
+    },
+    {
       "name": "sudoish.ask",
       "category": "developer-tools-integrations",
       "url": "https://github.com/sudoish/pi-ask",
