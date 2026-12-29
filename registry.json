@@ -183,6 +183,70 @@
       "install": "pi-roam plugin install npm:@dbachelder/pi-roam-ardia"
     },
     {
+      "name": "pi-roam-automation",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/badlogic/pi-roam-automation",
+      "author": "badlogic",
+      "authorUrl": "https://github.com/badlogic",
+      "authorNote": {
+        "en": "Pi author",
+        "zh": "Pi 作者"
+      },
+      "description": {
+        "en": "Scheduled and one-off tasks that wake a session's agent on a timer and use its final answer as the run report, with an Automations section in the coding rail and agent tools for managing them. Requires Pi Roam 1.11 or later. No npm release.",
+        "zh": "定时或单次唤醒会话 agent 的自动化任务，以其最终回复作为运行报告，在 Coding 侧栏提供 Automations 区块并附带管理任务用的 agent 工具。需要 Pi Roam 1.11 或更高版本。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install https://github.com/badlogic/pi-roam-automation"
+    },
+    {
+      "name": "pi-roam-computer-use",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/badlogic/pi-roam-computer-use",
+      "author": "badlogic",
+      "authorUrl": "https://github.com/badlogic",
+      "authorNote": {
+        "en": "Pi author",
+        "zh": "Pi 作者"
+      },
+      "description": {
+        "en": "Experimental computer use and remote desktop: agents operate apps on a Mac or Windows PC machine in the background without taking pointer focus, while people view and control its screen from a desktop or phone browser. Requires Pi Roam 1.11 or later (multiple remote desktops need a version newer than 1.12). GitHub only. No npm release.",
+        "zh": "实验性的电脑操控与远程桌面：agent 在后台操作 Mac 或 Windows PC 上的应用而不抢占鼠标焦点，人可以从桌面或手机浏览器查看并控制其屏幕。需要 Pi Roam 1.11 或更高版本（同时开多个远程桌面需要高于 1.12 的版本）。仅 GitHub 提供，暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/badlogic/pi-roam-computer-use"
+    },
+    {
+      "name": "pi-roam-coordinator",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/badlogic/pi-roam-coordinator",
+      "author": "badlogic",
+      "authorUrl": "https://github.com/badlogic",
+      "authorNote": {
+        "en": "Pi author",
+        "zh": "Pi 作者"
+      },
+      "description": {
+        "en": "Experimental coordinator workspace: a persistent chat splits work into separate thread sessions, tracks which threads are working, waiting, or done, enforces a concurrency limit, and posts reports back to the main chat. Requires Pi Roam 1.12 or later. No npm release.",
+        "zh": "实验性的协调者工作区：一个常驻聊天把任务拆分为独立的线程会话，跟踪各线程处于工作中、等待回复还是已完成的状态，限制并发线程数，并把汇报发回主聊天。需要 Pi Roam 1.12 或更高版本。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install https://github.com/badlogic/pi-roam-coordinator"
+    },
+    {
+      "name": "pi-roam-discord",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/badlogic/pi-roam-discord",
+      "author": "badlogic",
+      "authorUrl": "https://github.com/badlogic",
+      "authorNote": {
+        "en": "Pi author",
+        "zh": "Pi 作者"
+      },
+      "description": {
+        "en": "Discord bot bridge and connector: maps enabled Discord channels to sessions and threads to subagents, and lets agents search, read, and (after confirmation) post to Discord. Requires Pi Roam 1.13 or later. No npm release.",
+        "zh": "Discord 机器人桥接与连接器：把启用的 Discord 频道映射为会话、子讨论串（thread）映射为子 agent，并让 agent 搜索、阅读 Discord 内容，在确认后发帖。需要 Pi Roam 1.13 或更高版本。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install https://github.com/badlogic/pi-roam-discord"
+    },
+    {
       "name": "pi-roam-factory",
       "category": "developer-tools-integrations",
       "url": "https://github.com/souliane/pi-roam-factory",
@@ -193,6 +257,22 @@
         "zh": "面向 GitHub 仓库的软件工厂：一个代理把 issue 做成拉取请求，另一个代理审查，然后自动合并，或经你同意后合并。Alpha 版，针对 Pi Roam 1.11.0 开发和测试。暂无 npm 发布。"
       },
       "install": "pi-roam plugin install git:github.com/souliane/pi-roam-factory"
+    },
+    {
+      "name": "pi-roam-gondolin",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/badlogic/pi-roam-gondolin",
+      "author": "badlogic",
+      "authorUrl": "https://github.com/badlogic",
+      "authorNote": {
+        "en": "Pi author",
+        "zh": "Pi 作者"
+      },
+      "description": {
+        "en": "Gondolin sandboxes as session machines: agents run inside a local Linux micro-VM with folder and network-host allowlists and secrets injected only as placeholders on HTTPS requests. Requires Pi Roam 1.13 or later for agent tools over the sandbox (1.12 runs sandboxes without tools). No npm release.",
+        "zh": "将 Gondolin 沙箱作为会话机器：agent 在本机 Linux micro-VM 内运行，支持文件夹与网络域名白名单，密钥仅以占位符形式注入，仅在发往指定域名的 HTTPS 请求中替换为真实值。agent 通过沙箱使用工具需要 Pi Roam 1.13 或更高版本（1.12 可运行沙箱但无法使用工具）。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install https://github.com/badlogic/pi-roam-gondolin"
     },
     {
       "name": "pi-roam-speedometer",
@@ -229,6 +309,22 @@
         "zh": "侧边栏标签页，把会话分为 Inbox、Working、Snoozed、Settled 和 Archived 几组，支持定时 snooze，并显示每个会话的 pull request（通过会话机器上的 `gh` 读取）。基于 Pi Roam 1.11.0 构建。"
       },
       "install": "pi-roam plugin install npm:@dbachelder/pi-roam-threads"
+    },
+    {
+      "name": "pi-roam-voice",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/badlogic/pi-roam-voice",
+      "author": "badlogic",
+      "authorUrl": "https://github.com/badlogic",
+      "authorNote": {
+        "en": "Pi author",
+        "zh": "Pi 作者"
+      },
+      "description": {
+        "en": "Voice mode for sessions: a composer microphone button streams speech to a local speech server and sends each utterance as a message, then reads answers aloud sentence by sentence, with voice interruption support. Requires Pi Roam 1.12 or later; downloads about 1.1 GB of models after licence acceptance. No npm release.",
+        "zh": "会话语音模式：输入框旁的麦克风按钮将语音流式传给本地语音服务并逐句发送识别结果，同时逐句朗读 agent 的回复，支持语音打断。需要 Pi Roam 1.12 或更高版本；接受语音模型许可协议后需下载约 1.1 GB 模型。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install https://github.com/badlogic/pi-roam-voice"
     },
     {
       "name": "pi-token-gauge",
