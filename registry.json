@@ -105,7 +105,7 @@
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "Conductor: durable, autonomous, multi-agent orchestration for Pi Roam: a persistent task graph in .conductor, bounded subagent delegation, transactional compaction with automatic reinjection, recovery and budgets. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-conductor`.",
+        "en": "Durable, autonomous, multi-agent orchestration for Pi Roam: a persistent task graph in .conductor, bounded subagent delegation, transactional compaction with automatic reinjection, recovery and budgets. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-conductor`.",
         "zh": "为 Pi Roam 提供持久化、自主的多智能体编排：在 .conductor/ 中维护任务图，限定范围的子智能体委派，事务式压缩与自动重注入，以及恢复和预算。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-conductor`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-conductor"
@@ -129,7 +129,7 @@
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "Decision API: adds classifier (decision) providers, selects the classifier model other plugins use, and gives plugins one API to call them. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-decision`.",
+        "en": "Adds classifier (decision) providers, selects the classifier model other plugins use, and gives plugins one API to call them. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-decision`.",
         "zh": "添加分类器（决策）模型提供方，供其他插件统一调用：就某个状态提出类型化问题（概率、选项或评分），密钥保存在 Pi 的密钥库中。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-decision`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-decision"
@@ -249,7 +249,7 @@
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "Service Manager runs a project's web services and previews them in a Service artifact inside a session: a service file the project declares, a service artifact per service in the session's \"+\" dropdown that starts the service in a browser view, and a dropdown for multiple endpoints. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-service-manager`.",
+        "en": "Runs a project's web services and previews them in a Service artifact inside a session: a service file the project declares, a service artifact per service in the session's \"+\" dropdown that starts the service in a browser view, and a dropdown for multiple endpoints. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-service-manager`.",
         "zh": "在会话中运行项目的 Web 服务并在 Service 产物中预览：服务由项目根目录的 .pi-service.json 声明（可自动检测），从会话的 + 下拉菜单打开即可启动并在浏览器视图中查看。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-service-manager`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-service-manager"
@@ -267,16 +267,6 @@
       "install": "pi-roam plugin install git:github.com/kanker2/pi-roam-side-chat"
     },
     {
-      "name": "session.tree",
-      "category": "developer-tools-integrations",
-      "url": "https://github.com/kanker2/pi-roam-session-navigation",
-      "author": "kanker2",
-      "authorUrl": "https://github.com/kanker2",
-      "description": {
-        "en": "Browse, label and branch a session with /tree: a chat outline, a full tree with each branch next to the entry it leaves, and filters for messages, labels and branch tips. Continue from any entry, or open it as a new session with its own copy of the folder. Can summarize the branch you leave; summaries use the session's model and may incur charges. Fork of Alexander01998's Session tree, with the tree layout and entry menu of PedroKlein's tree. Requires Pi Roam 1.10 or later. No npm release.",
-        "zh": "用 /tree 浏览会话、添加标签并创建分支：提供对话大纲、每个分支紧随其分叉条目的完整树，以及按消息、标签和分支末端筛选。可从任意条目继续，或将其作为新会话打开，并附带该文件夹的独立副本。可为离开的分支生成摘要；生成摘要会使用会话的模型，可能产生费用。基于 Alexander01998 的 Session tree 的 fork，树形布局和条目菜单来自 PedroKlein 的 tree。需要 Pi Roam 1.10 或更高版本。暂无 npm 发布。"
-      },
-      "install": "pi-roam plugin install git:github.com/kanker2/pi-roam-session-navigation"
       "name": "session.tags",
       "category": "developer-tools-integrations",
       "url": "https://github.com/kanker2/pi-roam-session-tags",
@@ -287,6 +277,18 @@
         "zh": "为会话添加颜色标签，所有能打开该会话的人都能看到相同的标签。带标签的会话会在 Coding 侧边栏中按颜色分组。需要 Pi Roam 1.10 或更高版本。暂无 npm 发布。"
       },
       "install": "pi-roam plugin install git:github.com/kanker2/pi-roam-session-tags"
+    },
+    {
+      "name": "session.tree",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/kanker2/pi-roam-session-navigation",
+      "author": "kanker2",
+      "authorUrl": "https://github.com/kanker2",
+      "description": {
+        "en": "Browse, label and branch a session with /tree: a chat outline, a full tree with each branch next to the entry it leaves, and filters for messages, labels and branch tips. Continue from any entry, or open it as a new session with its own copy of the folder. Can summarize the branch you leave; summaries use the session's model and may incur charges. Fork of Alexander01998's Session tree, with the tree layout and entry menu of PedroKlein's tree. Requires Pi Roam 1.10 or later. No npm release.",
+        "zh": "用 /tree 浏览会话、添加标签并创建分支：提供对话大纲、每个分支紧随其分叉条目的完整树，以及按消息、标签和分支末端筛选。可从任意条目继续，或将其作为新会话打开，并附带该文件夹的独立副本。可为离开的分支生成摘要；生成摘要会使用会话的模型，可能产生费用。基于 Alexander01998 的 Session tree 的 fork，树形布局和条目菜单来自 PedroKlein 的 tree。需要 Pi Roam 1.10 或更高版本。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/kanker2/pi-roam-session-navigation"
     },
     {
       "name": "sudoish.ask",
