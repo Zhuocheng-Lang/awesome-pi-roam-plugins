@@ -399,6 +399,18 @@
       "install": "pi-roam plugin install git:github.com/sudoish/pi-ask"
     },
     {
+      "name": "sudoish.review",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/sudoish/pi-review",
+      "author": "sudoish",
+      "authorUrl": "https://github.com/sudoish",
+      "description": {
+        "en": "Reviews a GitHub pull request by running it first: an agent tries what the change claims, before and after, then one page shows the stakes, the evidence, the approach, a diagram and the comments, and you approve, comment or request changes from there. Takes your own instructions per repository; an optional queue picks up the pull requests that ask for your review. Needs `git` and a signed-in `gh`, and runs the pull request's code on your machine without a sandbox. Built against Pi Roam 1.11.0; no npm release.",
+        "zh": "先运行再审查 GitHub 拉取请求：agent 在改动前后实际验证其声称的行为，然后在一个页面上展示风险等级、运行证据、方案评估、示意图和评论，你可以直接在页面上批准、评论或请求修改。支持按仓库添加自己的审查说明；可选的队列会自动处理请求你审查的拉取请求。需要 `git` 和已登录的 `gh`；拉取请求的代码会直接在你的机器上运行，没有沙箱隔离。基于 Pi Roam 1.11.0 构建；暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/sudoish/pi-review"
+    },
+    {
       "name": "sudoish.vim",
       "category": "developer-tools-integrations",
       "url": "https://github.com/sudoish/pi-vim",
