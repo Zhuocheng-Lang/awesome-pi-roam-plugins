@@ -63,6 +63,18 @@
       "install": null
     },
     {
+      "name": "Agent Profiles",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/agent-profiles",
+      "author": "apoapostolov",
+      "authorUrl": "https://github.com/apoapostolov",
+      "description": {
+        "en": "Set role prompts, models, thinking levels and switching policies for conversations and subagents. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-agent-profiles`.",
+        "zh": "为对话和子智能体提供可复用的角色提示词、模型、思考级别、工具白名单与切换策略档案，并为每个主对话保留独立快照和切换历史。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-agent-profiles`。"
+      },
+      "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-agent-profiles"
+    },
+    {
       "name": "artale.isf",
       "category": "developer-tools-integrations",
       "url": "https://github.com/arosstale/pi-roam-isf",
@@ -99,16 +111,40 @@
       "install": "pi-roam plugin install git:github.com/PepijnSenders/pi-roam-plugins@v0.3.0 --yes"
     },
     {
-      "name": "Conductor",
+      "name": "Caretaker",
       "category": "developer-tools-integrations",
-      "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/conductor",
+      "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/caretaker",
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "Durable, autonomous, multi-agent orchestration for Pi Roam: a persistent task graph in .conductor, bounded subagent delegation, transactional compaction with automatic reinjection, recovery and budgets. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-conductor`.",
-        "zh": "为 Pi Roam 提供持久化、自主的多智能体编排：在 .conductor/ 中维护任务图，限定范围的子智能体委派，事务式压缩与自动重注入，以及恢复和预算。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-conductor`。"
+        "en": "Small polishes for Pi Roam: deletes archived sessions older than a chosen number of days when switched on, and gives the sessions without a project a Sessions heading and a project's indentation in the sidebar. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-caretaker`.",
+        "zh": "一些 Pi Roam 小改进：开启后按设定天数永久删除过期的已归档会话，并给不属于项目的会话加上 Sessions 标题和项目缩进。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-caretaker`。"
       },
-      "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-conductor"
+      "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-caretaker"
+    },
+    {
+      "name": "Context Reminder",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/context-reminder",
+      "author": "apoapostolov",
+      "authorUrl": "https://github.com/apoapostolov",
+      "description": {
+        "en": "Asks agents, and subagents you forgot about, to wrap up instead of growing their context forever. You set when. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-context-reminder`.",
+        "zh": "当智能体上下文达到你设定的阈值时，提醒主智能体和被遗忘的子智能体收尾、保存进度或交接，避免上下文无限增长。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-context-reminder`。"
+      },
+      "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-context-reminder"
+    },
+    {
+      "name": "Conversation Navigation",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/conversation-navigation",
+      "author": "apoapostolov",
+      "authorUrl": "https://github.com/apoapostolov",
+      "description": {
+        "en": "Timeline navigation, conversation search, synced bookmarks and search history, and composer shortcuts with a synced prompt stash. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-conversation-navigation`.",
+        "zh": "为 Pi Roam 提供对话时间线导航、当前对话全文搜索、同步书签与搜索历史，以及带同步草稿暂存的输入框快捷键。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-conversation-navigation`。"
+      },
+      "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-conversation-navigation"
     },
     {
       "name": "Conversation Toolkit",
@@ -121,6 +157,18 @@
         "zh": "在当前会话中悬停刻度预览对话、搜索消息、添加书签，也可以暂存草稿，先问一个短问题。基于 Pi Roam 1.11.0 构建。"
       },
       "install": "pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit"
+    },
+    {
+      "name": "Coordinator",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/coordinator",
+      "author": "apoapostolov",
+      "authorUrl": "https://github.com/apoapostolov",
+      "description": {
+        "en": "One conversation that coordinates your work: it splits it into threads, each a session of its own, and everyone there sees which threads work, wait for them or are done. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-coordinator`.",
+        "zh": "一个不会结束的协调对话：把工作拆成各自独立的会话线程，并在聊天旁显示哪些线程在工作、等待你或已完成。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-coordinator`。"
+      },
+      "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-coordinator"
     },
     {
       "name": "Decision API",
@@ -165,10 +213,10 @@
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "Manages your OpenCode Go accounts: rotates API keys by remaining quota and shows the quota in the title bar. Requires Pi Roam `^1.12.0` (1.12.0 or newer). No npm release at 1.0.3 (npm latest 1.0.0); install from a source checkout.",
-        "zh": "管理多个 OpenCode Go 账户：按剩余配额轮换 API 密钥，并在标题栏显示当前配额。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。该版本暂无 npm 发布（npm 最新为 1.0.0），请从源码目录安装。"
+        "en": "Manages your OpenCode Go accounts: rotates API keys by remaining quota and shows the quota in the title bar. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-opencode-go-account-manager`.",
+        "zh": "管理多个 OpenCode Go 账户：按剩余配额轮换 API 密钥，并在标题栏显示当前配额。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-opencode-go-account-manager`。"
       },
-      "install": "pi-roam plugin install \"$PWD/packages/opencode-go-account-manager\"  # from clone"
+      "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-opencode-go-account-manager"
     },
     {
       "name": "pi-roam-ardia",
@@ -351,6 +399,18 @@
       "install": "pi-roam plugin install git:github.com/mikeyobrien/pi-token-gauge"
     },
     {
+      "name": "Project Orchestrator",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/project-orchestrator",
+      "author": "apoapostolov",
+      "authorUrl": "https://github.com/apoapostolov",
+      "description": {
+        "en": "One long-running session splits the work into threads (subagents), listed in a panel beside it with what they published. The coding app's sidebar lists the projects and which of them need you. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-project-orchestrator`.",
+        "zh": "项目编排器：一个长期运行的会话把工作拆成多个子智能体线程并在旁侧面板列出，同时显示每个项目是否在等你。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-project-orchestrator`。"
+      },
+      "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-project-orchestrator"
+    },
+    {
       "name": "Service Manager",
       "category": "developer-tools-integrations",
       "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/service-manager",
@@ -361,6 +421,18 @@
         "zh": "在会话中运行项目的 Web 服务并在 Service 产物中预览：服务由项目根目录的 .pi-service.json 声明（可自动检测），从会话的 + 下拉菜单打开即可启动并在浏览器视图中查看。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-service-manager`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-service-manager"
+    },
+    {
+      "name": "Session Highlight",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/session-highlight",
+      "author": "apoapostolov",
+      "authorUrl": "https://github.com/apoapostolov",
+      "description": {
+        "en": "Highlight sessions in the coding sidebar: a color from a theme, a Phosphor icon, Bold, Pill, Chip, Underline, Glow, Frame, Beam, Dot and Icon Inside looks, with auto rules that assign a saved template by keywords in the session name. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-session-highlight`.",
+        "zh": "在编码侧边栏中高亮会话：可选择主题颜色、Phosphor 图标及边框、发光等样式，并用关键词自动规则套用保存的模板。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-session-highlight`。"
+      },
+      "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-session-highlight"
     },
     {
       "name": "session.outline",
