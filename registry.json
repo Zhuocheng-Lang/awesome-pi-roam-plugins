@@ -275,6 +275,18 @@
       "install": "pi-roam plugin install https://github.com/badlogic/pi-roam-gondolin"
     },
     {
+      "name": "pi-roam-projects",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/benvinegar/pi-roam-projects",
+      "author": "benvinegar",
+      "authorUrl": "https://github.com/benvinegar",
+      "description": {
+        "en": "You talk to one agent, and it splits the work into threads that run at the same time. Requires Pi Roam 1.12 or later, with `git` and `npm` on the machine it runs on; pull requests also need `gh`.",
+        "zh": "你只需与一个 agent 对话，它会把工作拆分成同时运行的线程。需要 Pi Roam 1.12 或更高版本，且运行 Pi Roam 的机器上装有 `git` 和 `npm`；使用拉取请求还需要 `gh`。"
+      },
+      "install": "pi-roam plugin install git:github.com/benvinegar/pi-roam-projects"
+    },
+    {
       "name": "pi-roam-speedometer",
       "category": "developer-tools-integrations",
       "url": "https://github.com/prinpal/pi-roam-speedometer",
