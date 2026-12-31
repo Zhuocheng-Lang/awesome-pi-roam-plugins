@@ -531,6 +531,18 @@
       "install": "pi-roam plugin install git:github.com/sudoish/pi-review"
     },
     {
+      "name": "sudoish.swarm",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/sudoish/pi-swarm",
+      "author": "sudoish",
+      "authorUrl": "https://github.com/sudoish",
+      "description": {
+        "en": "An agent splits a job into separate tracks (causes to test, topics to research, approaches to build, models to compare, or a codebase too big for one context), runs an agent on each at the same time inside one session, and compares what comes back. Code starts, checks, restarts and stops them; small jobs are refused; agents can each work on a git branch of their own. It starts by itself and can spend money without asking, within limits on size, time and dollars. Requires Pi Roam 1.12 or later; no npm release.",
+        "zh": "agent 将一项工作拆分为相互独立的方向（待验证的原因、待调研的主题、待实现的方案、待比较的模型，或单个上下文装不下的代码库），在同一会话中为每个方向同时运行一个 agent，并比较结果。启动、检查、重启和停止均由代码而非模型负责；小任务会被拒绝；每个 agent 可在自己的 git 分支上工作。它会自行启动，并可能在未经询问的情况下产生费用，但受规模、时间和金额上限约束。需要 Pi Roam 1.12 或更高版本；暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/sudoish/pi-swarm"
+    },
+    {
       "name": "sudoish.vim",
       "category": "developer-tools-integrations",
       "url": "https://github.com/sudoish/pi-vim",
