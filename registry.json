@@ -125,14 +125,14 @@
     {
       "name": "Auto-resume",
       "category": "developer-tools-integrations",
-      "url": "https://github.com/jluzny/pi-roam-plugins/tree/main/auto-resume/plugin",
+      "url": "https://github.com/jluzny/pi-roam-auto-resume",
       "author": "jluzny",
       "authorUrl": "https://github.com/jluzny",
       "description": {
-        "en": "A session stopped by a usage limit, an overload, a server error or a dropped connection goes on by itself: after the reset for Claude, Codex and OpenCode Go, else after growing waits. Can keep the last part of the 5-hour window for chosen projects. Installing it adds the whole pi-roam-plugins collection. Used with Pi Roam 1.12. No npm release.",
-        "zh": "因用量上限、模型过载、服务器错误或连接中断而停止的会话会自动继续：Claude、Codex 和 OpenCode Go 在用量上限重置后继续，其余情况在等待时间逐次增长后重试。可为选定的项目保留 5 小时窗口的最后一部分。安装的是整个 pi-roam-plugins 插件合集。适用于 Pi Roam 1.12。暂无 npm 发布。"
+        "en": "A session stopped by a usage limit, an overload, a server error or a dropped connection goes on by itself: after the reset for Claude, Codex and OpenCode Go, else after growing waits. Can keep the last part of the 5-hour window for chosen projects. Needs Pi Roam 1.11 or newer and `git`. No npm release.",
+        "zh": "因用量上限、模型过载、服务器错误或连接中断而停止的会话会自动继续：Claude、Codex 和 OpenCode Go 在用量上限重置后继续，其余情况在等待时间逐次增长后重试。可为选定的项目保留 5 小时窗口的最后一部分。需要 Pi Roam 1.11 或更高版本和 `git`。暂无 npm 发布。"
       },
-      "install": "pi-roam plugin install https://github.com/jluzny/pi-roam-plugins"
+      "install": "pi-roam plugin install https://github.com/jluzny/pi-roam-auto-resume"
     },
     {
       "name": "Caretaker",
