@@ -423,6 +423,18 @@
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-project-orchestrator"
     },
     {
+      "name": "roamkit.skilltree",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/tomdavenport/pi-roam-skill-tree",
+      "author": "tomdavenport",
+      "authorUrl": "https://github.com/tomdavenport",
+      "description": {
+        "en": "Adds an RPG-style skill tree to Home. Browse agent skills and combine instructions into editable chat drafts. Requires a Pi Roam owner account. Tested on Pi Roam 1.12.0. No npm release.",
+        "zh": "在首页添加 RPG 风格的技能树，可浏览智能体技能，并将多条指令组合成可编辑的聊天草稿。需要 Pi Roam 所有者账号。已在 Pi Roam 1.12.0 上测试，暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install git:github.com/tomdavenport/pi-roam-skill-tree@v0.2.0"
+    },
+    {
       "name": "Service Manager",
       "category": "developer-tools-integrations",
       "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/service-manager",
