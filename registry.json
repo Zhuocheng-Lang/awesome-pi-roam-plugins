@@ -189,7 +189,7 @@
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "Decision API: adds classifier (decision) providers, selects the classifier model other plugins use, and gives plugins one API to call them. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-decision`.",
+        "en": "Adds classifier (decision) providers, selects the classifier model other plugins use, and gives plugins one API to call them. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-decision`.",
         "zh": "添加分类器（决策）模型提供方，供其他插件统一调用：就某个状态提出类型化问题（概率、选项或评分），密钥保存在 Pi 的密钥库中。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-decision`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-decision"
@@ -441,7 +441,7 @@
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "Project Orchestrator: one long-running session splits the work into threads (subagents), listed in a panel beside it with what they published. The coding app's sidebar lists the projects and which of them need you. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-project-orchestrator`.",
+        "en": "One long-running session splits the work into threads (subagents), listed in a panel beside it with what they published. The coding app's sidebar lists the projects and which of them need you. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-project-orchestrator`.",
         "zh": "项目编排器：一个长期运行的会话把工作拆成多个子智能体线程并在旁侧面板列出，同时显示每个项目是否在等你。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-project-orchestrator`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-project-orchestrator"
@@ -465,7 +465,7 @@
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "Service Manager runs a project's web services and previews them in a Service artifact inside a session: a service file the project declares, a service artifact per service in the session's \"+\" dropdown that starts the service in a browser view, and a dropdown for multiple endpoints. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-service-manager`.",
+        "en": "Runs a project's web services and previews them in a Service artifact inside a session: a service file the project declares, a service artifact per service in the session's \"+\" dropdown that starts the service in a browser view, and a dropdown for multiple endpoints. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-service-manager`.",
         "zh": "在会话中运行项目的 Web 服务并在 Service 产物中预览：服务由项目根目录的 .pi-service.json 声明（可自动检测），从会话的 + 下拉菜单打开即可启动并在浏览器视图中查看。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-service-manager`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-service-manager"
