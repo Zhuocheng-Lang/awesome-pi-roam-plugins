@@ -189,7 +189,7 @@
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "Adds classifier (decision) providers, selects the classifier model other plugins use, and gives plugins one API to call them. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-decision`.",
+        "en": "Decision API: adds classifier (decision) providers, selects the classifier model other plugins use, and gives plugins one API to call them. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-decision`.",
         "zh": "添加分类器（决策）模型提供方，供其他插件统一调用：就某个状态提出类型化问题（概率、选项或评分），密钥保存在 Pi 的密钥库中。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-decision`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-decision"
@@ -201,10 +201,22 @@
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "Visual, interactive blocks in replies: charts, tables, photos, checklists, forms and a calculator whose responses come back as the next message, with per-project switches for every block. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-genui`.",
+        "en": "Visual, interactive blocks in replies, with per-project switches. Photo, weather and market searches connect to online providers; video playback connects to video hosts. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-genui`.",
         "zh": "在回复下方绘制可交互区块：图表、表格、照片、清单、表单和计算器，用户的回答作为下一条消息返回，并可按项目开关每个区块。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-genui`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-genui"
+    },
+    {
+      "name": "Humanizer",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/humanizer",
+      "author": "apoapostolov",
+      "authorUrl": "https://github.com/apoapostolov",
+      "description": {
+        "en": "Checks prose the agent writes for people (READMEs, CHANGELOGs, docs) for stock phrases, inflated claims and leftover template text, and rewrites a passage through the Hemmingway writing model when you allow it. Tools the agent calls, not a gate on replies. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-humanizer`.",
+        "zh": "检查代理写给人读的文本（README、CHANGELOG、文档）中的套话、夸大和模板残留，并在你允许时通过 Hemmingway 写作模型重写段落，作为代理可调用的工具而非回复门。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-humanizer`。"
+      },
+      "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-humanizer"
     },
     {
       "name": "Idle Compact",
@@ -217,6 +229,18 @@
         "zh": "在会话提示词缓存过期前压缩空闲会话，用已缓存的前缀生成摘要，按缓存读取费率计费。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-idle-compact`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-idle-compact"
+    },
+    {
+      "name": "Inline images",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/inline-images",
+      "author": "apoapostolov",
+      "authorUrl": "https://github.com/apoapostolov",
+      "description": {
+        "en": "Shows images right in the chat: the ones an answer names, the ones the agent worked with, and the ones you attach. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-inline-images`.",
+        "zh": "把图片直接显示在对话中：回答里提到的图、代理用过的图，以及你附上的图。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-inline-images`。"
+      },
+      "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-inline-images"
     },
     {
       "name": "OpenCode Go Account Manager",
@@ -417,7 +441,7 @@
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "One long-running session splits the work into threads (subagents), listed in a panel beside it with what they published. The coding app's sidebar lists the projects and which of them need you. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-project-orchestrator`.",
+        "en": "Project Orchestrator: one long-running session splits the work into threads (subagents), listed in a panel beside it with what they published. The coding app's sidebar lists the projects and which of them need you. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-project-orchestrator`.",
         "zh": "项目编排器：一个长期运行的会话把工作拆成多个子智能体线程并在旁侧面板列出，同时显示每个项目是否在等你。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-project-orchestrator`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-project-orchestrator"
@@ -441,7 +465,7 @@
       "author": "apoapostolov",
       "authorUrl": "https://github.com/apoapostolov",
       "description": {
-        "en": "Runs a project's web services and previews them in a Service artifact inside a session: a service file the project declares, a service artifact per service in the session's \"+\" dropdown that starts the service in a browser view, and a dropdown for multiple endpoints. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-service-manager`.",
+        "en": "Service Manager runs a project's web services and previews them in a Service artifact inside a session: a service file the project declares, a service artifact per service in the session's \"+\" dropdown that starts the service in a browser view, and a dropdown for multiple endpoints. Requires Pi Roam `^1.12.0` (1.12.0 or newer). Published on npm as `@apoapostolov/pi-roam-service-manager`.",
         "zh": "在会话中运行项目的 Web 服务并在 Service 产物中预览：服务由项目根目录的 .pi-service.json 声明（可自动检测），从会话的 + 下拉菜单打开即可启动并在浏览器视图中查看。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-service-manager`。"
       },
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-service-manager"
