@@ -77,18 +77,14 @@
     {
       "name": "Agent switcher",
       "category": "developer-tools-integrations",
-      "url": "https://github.com/jluzny/pi-roam-plugins/tree/main/switcher/plugin",
+      "url": "https://github.com/jluzny/pi-roam-agent-switcher",
       "author": "jluzny",
       "authorUrl": "https://github.com/jluzny",
       "description": {
-        "en": "Ctrl+Tab through sessions and subagents, last used first, then those that need you and those working. Needs Pi Roam 1.11 or newer; installs just this plugin from a clone of pi-roam-plugins. No npm release.",
-        "zh": "用 Ctrl+Tab 在会话和子智能体之间切换，最近使用的排在最前，然后是需要你的和正在工作的。需要 Pi Roam 1.11 或更高版本；从 pi-roam-plugins 的本地克隆中只安装此插件。暂无 npm 发布。"
+        "en": "Ctrl+Tab through sessions and subagents, last used first, then those that need you and those working. Needs Pi Roam 1.11 or newer. No npm release.",
+        "zh": "用 Ctrl+Tab 在会话和子智能体之间切换，最近使用的排在最前，然后是需要你的和正在工作的。需要 Pi Roam 1.11 或更高版本。暂无 npm 发布。"
       },
-      "install": "pi-roam plugin install \"$PWD/switcher/plugin\"",
-      "installLabel": {
-        "en": "Install from a local checkout",
-        "zh": "从本地目录安装"
-      }
+      "install": "pi-roam plugin install https://github.com/jluzny/pi-roam-agent-switcher"
     },
     {
       "name": "artale.isf",
@@ -441,18 +437,14 @@
     {
       "name": "Plan & OpenSpec",
       "category": "developer-tools-integrations",
-      "url": "https://github.com/jluzny/pi-roam-plugins/tree/main/plan-openspec/plugin",
+      "url": "https://github.com/jluzny/pi-roam-plan-openspec",
       "author": "jluzny",
       "authorUrl": "https://github.com/jluzny",
       "description": {
-        "en": "See a project's PLAN.md roadmap and OpenSpec changes, who is working on what, and start the next step from there. Needs the `openspec` command. Needs Pi Roam 1.10 or newer; used with 1.12, and installs just this plugin from a clone of pi-roam-plugins. No npm release.",
-        "zh": "查看项目的 PLAN.md 路线图和 OpenSpec 变更、谁在做什么，并可从那里启动下一步。需要 `openspec` 命令。需要 Pi Roam 1.10 或更高版本；已在 1.12 上使用，并从 pi-roam-plugins 的本地克隆中只安装此插件。暂无 npm 发布。"
+        "en": "See a project's PLAN.md roadmap and OpenSpec changes, who is working on what, and start the next step from there. Needs the `openspec` command. Needs Pi Roam 1.10 or newer; used with 1.12. No npm release.",
+        "zh": "查看项目的 PLAN.md 路线图和 OpenSpec 变更、谁在做什么，并可从那里启动下一步。需要 `openspec` 命令。需要 Pi Roam 1.10 或更高版本；已在 1.12 上使用。暂无 npm 发布。"
       },
-      "install": "pi-roam plugin install \"$PWD/plan-openspec/plugin\"",
-      "installLabel": {
-        "en": "Install from a local checkout",
-        "zh": "从本地目录安装"
-      }
+      "install": "pi-roam plugin install https://github.com/jluzny/pi-roam-plan-openspec"
     },
     {
       "name": "Project Orchestrator",
