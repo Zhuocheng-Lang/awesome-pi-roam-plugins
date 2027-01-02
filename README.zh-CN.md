@@ -48,9 +48,11 @@ pi-roam plugin install <folder>
 ### 开发者工具与集成
 
 - [Agent Profiles](https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/agent-profiles) - 为对话和子智能体提供可复用的角色提示词、模型、思考级别、工具白名单与切换策略档案，并为每个主对话保留独立快照和切换历史。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-agent-profiles`。作者：apoapostolov。安装：`pi-roam plugin install npm:@apoapostolov/pi-roam-agent-profiles`。
+- [Agent switcher](https://github.com/jluzny/pi-roam-agent-switcher) - 用 Ctrl+Tab 在会话和子智能体之间切换，最近使用的排在最前，然后是需要你的和正在工作的。需要 Pi Roam 1.11 或更高版本。暂无 npm 发布。作者：jluzny。安装：`pi-roam plugin install https://github.com/jluzny/pi-roam-agent-switcher`。
 - [artale.isf](https://github.com/arosstale/pi-roam-isf) - 在 coding 侧栏显示工厂的队列：安排新工作、批准或拒绝、马上跑一轮，并查看近循环与循环外的状态。只读工厂的 SQLite 状态，决定和动作调用工厂自己的 CLI。基于 Pi Roam 1.11.0。作者：arosstale。安装：`pi-roam plugin install git:github.com/arosstale/pi-roam-isf`。
 - [Ask & Next Steps](https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/ask-next) - 在回复下方提供带选项的问题、输入回答、证据与交接卡片，以及投票、密钥、授权、目标、逐段审阅、访谈、偏好、排序和图片标注卡片；还有下一步选项、产物选择与最简 Proceed 审批行。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-ask-next`。作者：apoapostolov。安装：`pi-roam plugin install npm:@apoapostolov/pi-roam-ask-next`。
 - [atlas.github](https://github.com/PepijnSenders/pi-roam-plugins/tree/main/github) - 给 coding 会话加 "Pull request" 面板和 chip：当前 PR、checks、reviews、未解决的 review thread；人和 agent 可以 watch 一个 PR，状态变化时收到会话消息。通过会话机器上的 `gh` 读取，不存 token。作者：PepijnSenders。安装：`pi-roam plugin install git:github.com/PepijnSenders/pi-roam-plugins@v0.3.0 --yes`。
+- [Auto-resume](https://github.com/jluzny/pi-roam-auto-resume) - 因用量上限、模型过载、服务器错误或连接中断而停止的会话会自动继续：Claude、Codex 和 OpenCode Go 在用量上限重置后继续，其余情况在等待时间逐次增长后重试。可为选定的项目保留 5 小时窗口的最后一部分。需要 Pi Roam 1.11 或更高版本和 `git`。暂无 npm 发布。作者：jluzny。安装：`pi-roam plugin install https://github.com/jluzny/pi-roam-auto-resume`。
 - [Caretaker](https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/caretaker) - 一些 Pi Roam 小改进：开启后按设定天数永久删除过期的已归档会话，并给不属于项目的会话加上 Sessions 标题和项目缩进。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-caretaker`。作者：apoapostolov。安装：`pi-roam plugin install npm:@apoapostolov/pi-roam-caretaker`。
 - [Context Reminder](https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/context-reminder) - 当智能体上下文达到你设定的阈值时，提醒主智能体和被遗忘的子智能体收尾、保存进度或交接，避免上下文无限增长。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-context-reminder`。作者：apoapostolov。安装：`pi-roam plugin install npm:@apoapostolov/pi-roam-context-reminder`。
 - [Conversation Navigation](https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/conversation-navigation) - 为 Pi Roam 提供对话时间线导航、当前对话全文搜索、同步书签与搜索历史，以及带同步草稿暂存的输入框快捷键。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-conversation-navigation`。作者：apoapostolov。安装：`pi-roam plugin install npm:@apoapostolov/pi-roam-conversation-navigation`。
@@ -74,6 +76,7 @@ pi-roam plugin install <folder>
 - [pi-roam-threads](https://github.com/dbachelder/pi-roam-threads) - 侧边栏标签页，把会话分为 Inbox、Working、Snoozed、Settled 和 Archived 几组，支持定时 snooze，并显示每个会话的 pull request（通过会话机器上的 `gh` 读取）。基于 Pi Roam 1.11.0 构建。作者：dbachelder。安装：`pi-roam plugin install npm:@dbachelder/pi-roam-threads`。
 - [pi-roam-voice](https://github.com/badlogic/pi-roam-voice) - 会话语音模式：输入框旁的麦克风按钮将语音流式传给本地语音服务并逐句发送识别结果，同时逐句朗读 agent 的回复，支持语音打断。需要 Pi Roam 1.12 或更高版本；接受语音模型许可协议后需下载约 1.1 GB 模型。暂无 npm 发布。作者：badlogic（Pi 作者）。安装：`pi-roam plugin install https://github.com/badlogic/pi-roam-voice`。
 - [pi-token-gauge](https://github.com/mikeyobrien/pi-token-gauge) - 在输入框下方实时估算每秒生成的 token 数。回复结束后，用上报的输出 token 数除以浏览器观测到的生成时长；基于 Pi Roam 1.11.0 开发。作者：mikeyobrien。安装：`pi-roam plugin install git:github.com/mikeyobrien/pi-token-gauge`。
+- [Plan & OpenSpec](https://github.com/jluzny/pi-roam-plan-openspec) - 查看项目的 PLAN.md 路线图和 OpenSpec 变更、谁在做什么，并可从那里启动下一步。需要 `openspec` 命令。需要 Pi Roam 1.10 或更高版本；已在 1.12 上使用。暂无 npm 发布。作者：jluzny。安装：`pi-roam plugin install https://github.com/jluzny/pi-roam-plan-openspec`。
 - [Project Orchestrator](https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/project-orchestrator) - 项目编排器：一个长期运行的会话把工作拆成多个子智能体线程并在旁侧面板列出，同时显示每个项目是否在等你。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-project-orchestrator`。作者：apoapostolov。安装：`pi-roam plugin install npm:@apoapostolov/pi-roam-project-orchestrator`。
 - [roamkit.skilltree](https://github.com/tomdavenport/pi-roam-skill-tree) - 在首页添加 RPG 风格的技能树，可浏览智能体技能，并将多条指令组合成可编辑的聊天草稿。需要 Pi Roam 所有者账号。已在 Pi Roam 1.12.0 上测试，暂无 npm 发布。作者：tomdavenport。安装：`pi-roam plugin install git:github.com/tomdavenport/pi-roam-skill-tree@v0.2.0`。
 - [Service Manager](https://github.com/apoapostolov/pi-roam-extensions/tree/main/packages/service-manager) - 在会话中运行项目的 Web 服务并在 Service 产物中预览：服务由项目根目录的 .pi-service.json 声明（可自动检测），从会话的 + 下拉菜单打开即可启动并在浏览器视图中查看。需 Pi Roam `^1.12.0`（1.12.0 或更高版本）。已发布为 npm 包 `@apoapostolov/pi-roam-service-manager`。作者：apoapostolov。安装：`pi-roam plugin install npm:@apoapostolov/pi-roam-service-manager`。
@@ -113,6 +116,7 @@ pi-roam plugin install <folder>
 ## 插件合集
 
 - [PepijnSenders/pi-roam-plugins](https://github.com/PepijnSenders/pi-roam-plugins) - 自托管环境自用并原样分享的插件，目前包含 `atlas.github`。
+- [jluzny/pi-roam-plugins](https://github.com/jluzny/pi-roam-plugins) - Alerts、Early compaction、Free answer 和 Web tools 一次安装：其他作者的插件加上小幅改动。不要与原始的 Early compaction、Free answer 或 Web tools 同时安装：它们共用插件名。
 
 ## 不是 Pi Roam 插件
 

@@ -75,6 +75,18 @@
       "install": "pi-roam plugin install npm:@apoapostolov/pi-roam-agent-profiles"
     },
     {
+      "name": "Agent switcher",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/jluzny/pi-roam-agent-switcher",
+      "author": "jluzny",
+      "authorUrl": "https://github.com/jluzny",
+      "description": {
+        "en": "Ctrl+Tab through sessions and subagents, last used first, then those that need you and those working. Needs Pi Roam 1.11 or newer. No npm release.",
+        "zh": "用 Ctrl+Tab 在会话和子智能体之间切换，最近使用的排在最前，然后是需要你的和正在工作的。需要 Pi Roam 1.11 或更高版本。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install https://github.com/jluzny/pi-roam-agent-switcher"
+    },
+    {
       "name": "artale.isf",
       "category": "developer-tools-integrations",
       "url": "https://github.com/arosstale/pi-roam-isf",
@@ -109,6 +121,18 @@
         "zh": "给 coding 会话加 \"Pull request\" 面板和 chip：当前 PR、checks、reviews、未解决的 review thread；人和 agent 可以 watch 一个 PR，状态变化时收到会话消息。通过会话机器上的 `gh` 读取，不存 token。"
       },
       "install": "pi-roam plugin install git:github.com/PepijnSenders/pi-roam-plugins@v0.3.0 --yes"
+    },
+    {
+      "name": "Auto-resume",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/jluzny/pi-roam-auto-resume",
+      "author": "jluzny",
+      "authorUrl": "https://github.com/jluzny",
+      "description": {
+        "en": "A session stopped by a usage limit, an overload, a server error or a dropped connection goes on by itself: after the reset for Claude, Codex and OpenCode Go, else after growing waits. Can keep the last part of the 5-hour window for chosen projects. Needs Pi Roam 1.11 or newer and `git`. No npm release.",
+        "zh": "因用量上限、模型过载、服务器错误或连接中断而停止的会话会自动继续：Claude、Codex 和 OpenCode Go 在用量上限重置后继续，其余情况在等待时间逐次增长后重试。可为选定的项目保留 5 小时窗口的最后一部分。需要 Pi Roam 1.11 或更高版本和 `git`。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install https://github.com/jluzny/pi-roam-auto-resume"
     },
     {
       "name": "Caretaker",
@@ -409,6 +433,18 @@
         "zh": "在输入框下方实时估算每秒生成的 token 数。回复结束后，用上报的输出 token 数除以浏览器观测到的生成时长；基于 Pi Roam 1.11.0 开发。"
       },
       "install": "pi-roam plugin install git:github.com/mikeyobrien/pi-token-gauge"
+    },
+    {
+      "name": "Plan & OpenSpec",
+      "category": "developer-tools-integrations",
+      "url": "https://github.com/jluzny/pi-roam-plan-openspec",
+      "author": "jluzny",
+      "authorUrl": "https://github.com/jluzny",
+      "description": {
+        "en": "See a project's PLAN.md roadmap and OpenSpec changes, who is working on what, and start the next step from there. Needs the `openspec` command. Needs Pi Roam 1.10 or newer; used with 1.12. No npm release.",
+        "zh": "查看项目的 PLAN.md 路线图和 OpenSpec 变更、谁在做什么，并可从那里启动下一步。需要 `openspec` 命令。需要 Pi Roam 1.10 或更高版本；已在 1.12 上使用。暂无 npm 发布。"
+      },
+      "install": "pi-roam plugin install https://github.com/jluzny/pi-roam-plan-openspec"
     },
     {
       "name": "Project Orchestrator",
